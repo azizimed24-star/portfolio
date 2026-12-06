@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azizi Mohammed | Conducteur Routier</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #0f766e;
+      --primary-hover: #0d5f59;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .header {
+      text-align: center;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .subtitle {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .location {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .card .meta {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      background: #e6fffa;
+      color: var(--primary);
+      border: 1px solid #b2f5ea;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #fff;
+    }
+
+    .btn-outline:hover {
+      background: #f9fafb;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="avatar">AM</div>
+      <h1>Azizi Mohammed</h1>
+      <p class="subtitle">Conducteur des Camions Lourds et Super Lourds</p>
+      <p class="location">Hay El Hassani, Rue 100 N° 1, Oujda, Maroc</p>
+    </header>
+
+    <section class="section">
+      <h2>Profil Professionnel</h2>
+      <p>
+        Conducteur routier expérimenté avec plus de 17 ans d'expérience, titulaire des permis <strong>B, C, EB, EC</strong> et de la <strong>Carte Professionnelle</strong>. Rigoureux, autonome et doté d'un excellent sens des responsabilités, je maîtrise les outils de navigation (Maps) pour optimiser les trajets et assurer une gestion efficace des documents de bord.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Permis & Compétences</h2>
+      <div class="badges">
+        <span class="badge">Permis B, C, EB, EC</span>
+        <span class="badge">Carte Professionnelle</span>
+        <span class="badge">Optimisation d'itinéraires (Maps)</span>
+        <span class="badge">Travail en équipe</span>
+        <span class="badge">Capacité d'adaptation</span>
+        <span class="badge">Langues : Arabe, Français, Anglais</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Expérience Professionnelle</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Convoyeur</h3>
+          <div class="meta">Europcar • Casablanca | 2024</div>
+          <p>Gestion et transport sécurisé de véhicules à travers les aéroports du Maroc dans le respect des délais.</p>
+        </div>
+        <div class="card">
+          <h3>Conducteur de Camions</h3>
+          <div class="meta">Particulier • Oujda | 2022 – 2023</div>
+          <p>Transport de marchandises, entretien régulier des véhicules, suivi des itinéraires et gestion des documents de transport.</p>
+        </div>
+        <div class="card">
+          <h3>Agent de Sécurité</h3>
+          <div class="meta">Premium • Oujda | 2012 – 2019</div>
+          <p>Surveillance des accès, rondes régulières, gestion des incidents et rédaction de rapports.</p>
+        </div>
+        <div class="card">
+          <h3>Agent de Location de Voitures</h3>
+          <div class="meta">Travelcar • Oujda | 2005 – 2011</div>
+          <p>Gestion des réservations et contrats, accueil des clients et vérification de l'état des véhicules.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Contact</h2>
+      <p>Disponible pour toute opportunité professionnelle ou entretien :</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/212774564907" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-outline" href="tel:+212774564907">Appeler (07 74 56 49 07)</a>
+        <a class="btn btn-outline" href="mailto:azizimed24@gmail.com">Email</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/azizi-med-58a108119" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Azizi Mohammed — Tous droits réservés
+    </footer>
+  </main>
+</body>
+</html>

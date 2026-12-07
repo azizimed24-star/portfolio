@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -14,6 +13,9 @@
       --primary: #0f766e;
       --primary-hover: #0d5f59;
       --border: #e5e7eb;
+      --soft: #f9fafb;
+      --badge-bg: #e6fffa;
+      --badge-border: #b2f5ea;
     }
 
     * {
@@ -26,12 +28,12 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 16px;
     }
 
     .container {
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -89,18 +91,22 @@
     }
 
     h2 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       margin-bottom: 12px;
       color: var(--primary);
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
+    .cert-card,
     .card {
-      background: #f9fafb;
+      background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
+    }
+
+    .card {
       display: none;
     }
 
@@ -109,34 +115,39 @@
       animation: fadeIn 0.25s ease;
     }
 
-    .cert-card {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .cert-card h3, .card h3 {
+    .cert-card h3,
+    .card h3 {
       font-size: 1.05rem;
       margin-bottom: 4px;
       color: #111827;
     }
 
-    .cert-card .meta, .card .meta {
+    .cert-card .meta,
+    .card .meta {
       font-size: 0.88rem;
       color: var(--primary);
       font-weight: 600;
       margin-bottom: 8px;
     }
 
-    .cert-card p, .card p {
-      font-size: 0.92rem;
+    .cert-card p,
+    .card p {
+      font-size: 0.93rem;
       color: var(--muted);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .ref-code {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.84rem;
+      color: var(--text);
+      word-break: break-all;
     }
 
     .slider-controls {
@@ -144,6 +155,7 @@
       align-items: center;
       justify-content: space-between;
       margin-top: 12px;
+      gap: 8px;
     }
 
     .nav-btn {
@@ -177,13 +189,51 @@
     }
 
     .badge {
-      background: #e6fffa;
+      background: var(--badge-bg);
       color: var(--primary);
-      border: 1px solid #b2f5ea;
+      border: 1px solid var(--badge-border);
       padding: 6px 12px;
       border-radius: 20px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .interest-form {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
       font-size: 0.88rem;
       font-weight: 600;
+      margin-bottom: 5px;
+      color: #111827;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-group textarea {
+      min-height: 82px;
+      resize: vertical;
     }
 
     .actions {
@@ -201,6 +251,8 @@
       font-weight: 600;
       font-size: 0.95rem;
       transition: background 0.2s ease;
+      border: none;
+      cursor: pointer;
     }
 
     .btn-primary {
@@ -219,7 +271,7 @@
     }
 
     .btn-outline:hover {
-      background: #f9fafb;
+      background: var(--soft);
     }
 
     footer {
@@ -236,13 +288,13 @@
       <div class="avatar">AM</div>
       <h1>Azizi Mohammed</h1>
       <p class="subtitle">Agent d'Accueil Touristique Certifié &amp; Conducteur Professionnel</p>
-      <p class="location">Hay El Hassani, Rue 100 N° 1, Oujda, Maroc</p>
+      <p class="location">Oujda, Région de l'Oriental, Maroc</p>
     </header>
 
     <section class="section">
       <h2>Profil Professionnel</h2>
       <p>
-        Agent d'accueil touristique certifié dans le cadre du programme national <strong>KAFAA</strong> (Ministère du Tourisme &amp; CNT, Région de l'Oriental — Juin 2026) et conducteur professionnel expérimenté (permis <strong>B, C, EB, EC</strong> et carte professionnelle). Doté d'un excellent sens relationnel, d'écoute et d'organisation, j'assure l'accueil, l'orientation, l'accompagnement des visiteurs et le transport sécurisé avec rigueur et autonomie.
+        Agent d'accueil touristique certifié dans le cadre du programme national <strong>KAFAA</strong> (Ministère du Tourisme, de l'Artisanat et de l'Économie Sociale et Solidaire &amp; CNT, Région de l'Oriental — Juin 2026) et conducteur professionnel expérimenté titulaire des permis <strong>B, C, EB, EC</strong> et de la <strong>Carte Professionnelle</strong>. Doté d'un fort sens du service, d'écoute et d'organisation, j'assure l'accueil, l'orientation, la relation client ainsi que la conduite sécurisée et la gestion des itinéraires avec rigueur et autonomie.
       </p>
     </section>
 
@@ -250,19 +302,25 @@
       <h2>Certifications Officielles</h2>
       <div class="cert-card">
         <h3>Certificat de l'Expérience Professionnelle — Agent d'Accueil Touristique</h3>
-        <div class="meta">Programme KAFAA (2024/2025) • Ministère du Tourisme &amp; CNT | Rabat, 1er Juin 2026</div>
-        <p>Certification officielle délivrée sur décision du jury d'évaluation de la région de l'Oriental.</p>
+        <div class="meta">Programme KAFAA (Édition 2024/2025) • Ministère du Tourisme &amp; CNT | Rabat, 1er Juin 2026</div>
+        <p>Certification officielle délivrée sur décision du jury d'évaluation de la région de l'Oriental validant les compétences d'accueil, d'information et d'orientation touristique.</p>
+        <div class="ref-code">
+          <strong>Référence de vérification :</strong> 6916ef3614dcd1e9d6c2ecb4
+        </div>
       </div>
     </section>
 
     <section class="section">
       <h2>Compétences &amp; Permis</h2>
       <div class="badges">
-        <span class="badge">Accueil, Orientation &amp; Relation Client</span>
-        <span class="badge">Gestion des Réclamations &amp; Point d'Accueil</span>
-        <span class="badge">Permis B, C, EB, EC &amp; Carte Professionnelle</span>
-        <span class="badge">Optimisation d'itinéraires (Maps)</span>
-        <span class="badge">Langues : Arabe (Maternelle), Français (Professionnel)</span>
+        <span class="badge">Accueil physique &amp; téléphonique</span>
+        <span class="badge">Information, orientation &amp; conseil touristique</span>
+        <span class="badge">Relation client &amp; gestion des réclamations</span>
+        <span class="badge">Organisation du point d'accueil &amp; affichage</span>
+        <span class="badge">Permis B, C, EB, EC</span>
+        <span class="badge">Carte Professionnelle</span>
+        <span class="badge">Planification &amp; optimisation d'itinéraires (Maps)</span>
+        <span class="badge">Langues : Arabe (Maternelle), Français (Professionnel), Anglais</span>
       </div>
     </section>
 
@@ -272,37 +330,37 @@
         <div class="card active">
           <h3>Agent d'Accueil Touristique Certifié</h3>
           <div class="meta">Programme KAFAA • Oujda &amp; Région de l'Oriental | Certifié Juin 2026</div>
-          <p>Réception et orientation des visiteurs nationaux et internationaux, information sur les sites et circuits touristiques, gestion du point d'accueil et accompagnement personnalisé.</p>
+          <p>Réception et orientation des visiteurs nationaux et internationaux, présentation des sites et circuits touristiques, distribution de supports d'information, gestion du point d'accueil et accompagnement personnalisé.</p>
         </div>
 
         <div class="card">
           <h3>Chargé de la Relation Client &amp; Services d'Accueil</h3>
           <div class="meta">Services aux Usagers &amp; Relation Clientèle • Oujda</div>
-          <p>Prise en charge directe du public, gestion de la satisfaction client, résolution rapide des réclamations et organisation quotidienne avec rigueur et ponctualité.</p>
+          <p>Prise en charge directe du public, suivi de la satisfaction client, traitement attentif des demandes et résolution efficace des réclamations avec ponctualité et sens des responsabilités.</p>
         </div>
 
         <div class="card">
           <h3>Convoyeur</h3>
           <div class="meta">Europcar • Casablanca | 2024</div>
-          <p>Gestion et transport sécurisé de véhicules à travers les aéroports du Maroc dans le respect des délais.</p>
+          <p>Convoyage et transport sécurisé de véhicules à travers les aéroports du Maroc, contrôle de l'état des véhicules et respect rigoureux des délais.</p>
         </div>
 
         <div class="card">
           <h3>Conducteur de Camions</h3>
-          <div class="meta">Particulier • Oujda | 2022 – 2023</div>
-          <p>Transport de marchandises, entretien régulier des véhicules, suivi des itinéraires et gestion des documents de transport.</p>
+          <div class="meta">Transport &amp; Logistique • Oujda | 2022 – 2023</div>
+          <p>Transport de marchandises, suivi des itinéraires, contrôle préventif et entretien régulier des véhicules ainsi que gestion des documents de bord.</p>
         </div>
 
         <div class="card">
           <h3>Agent de Sécurité</h3>
           <div class="meta">Premium • Oujda | 2012 – 2019</div>
-          <p>Surveillance des accès, rondes régulières, gestion des incidents et rédaction de rapports.</p>
+          <p>Surveillance des accès, rondes régulières, prévention et gestion des incidents, accueil et orientation des visiteurs et rédaction de rapports.</p>
         </div>
 
         <div class="card">
           <h3>Agent de Location de Voitures</h3>
           <div class="meta">Travelcar • Oujda | 2005 – 2011</div>
-          <p>Gestion des réservations et contrats, accueil des clients et vérification de l'état des véhicules.</p>
+          <p>Accueil des clients, gestion des réservations et des contrats de location, et vérification de l'état des véhicules au départ et au retour.</p>
         </div>
       </div>
 
@@ -314,8 +372,40 @@
     </section>
 
     <section class="section">
+      <h2>Intéressés par l'offre</h2>
+      <p>Vous représentez une entreprise, un hôtel, une agence ou un recruteur intéressé par mon profil ? Envoyez une demande rapide :</p>
+
+      <form class="interest-form" id="interest-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="sender-name">Nom complet / Entreprise</label>
+          <input type="text" id="sender-name" placeholder="Ex. Hôtel / Entreprise / Recruteur" required />
+        </div>
+
+        <div class="form-group">
+          <label for="offer-type">Domaine concerné</label>
+          <select id="offer-type">
+            <option value="Accueil Touristique & Relation Client">Accueil Touristique &amp; Relation Client</option>
+            <option value="Conduite & Transport Professionnel">Conduite &amp; Transport Professionnel</option>
+            <option value="Sécurité & Accueil">Sécurité &amp; Accueil</option>
+            <option value="Autre opportunité">Autre opportunité</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="offer-message">Détails de l'offre ou contact</label>
+          <textarea id="offer-message" placeholder="Précisez le poste, la ville, vos coordonnées ou vos questions..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onclick="sendInterestWhatsApp()">Envoyer via WhatsApp</button>
+          <button type="button" class="btn btn-outline" onclick="sendInterestEmail()">Envoyer par Email</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section">
       <h2>Contact</h2>
-      <p>Disponible pour toute opportunité professionnelle ou entretien :</p>
+      <p>Disponible pour toute opportunité professionnelle, mission ou entretien :</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://wa.me/212774564907" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn btn-outline" href="tel:+212774564907">Appeler (+212 774-564907)</a>
@@ -340,6 +430,27 @@
       cards[currentExp].classList.add('active');
       counter.textContent = (currentExp + 1) + ' / ' + cards.length;
     }
+
+    function buildOfferText() {
+      const name = document.getElementById('sender-name').value.trim() || 'Non précisé';
+      const domain = document.getElementById('offer-type').value;
+      const msg = document.getElementById('offer-message').value.trim() || 'Intéressé par votre profil.';
+      return `Bonjour Mohammed,\nJe suis intéressé(e) par votre profil.\n- Nom / Entreprise : ${name}\n- Domaine : ${domain}\n- Message : ${msg}`;
+    }
+
+    function sendInterestWhatsApp() {
+      const text = encodeURIComponent(buildOfferText());
+      window.open(`https://wa.me/212774564907?text=${text}`, '_blank', 'noopener');
+    }
+
+    function sendInterestEmail() {
+      const name = document.getElementById('sender-name').value.trim() || 'Recruteur / Entreprise';
+      const domain = document.getElementById('offer-type').value;
+      const subject = encodeURIComponent(`Intérêt pour votre profil - ${domain} (${name})`);
+      const body = encodeURIComponent(buildOfferText());
+      window.location.href = `mailto:azizimed24@gmail.com?subject=${subject}&body=${body}`;
+    }
   </script>
 </body>
-</html>
+  </html>
+  

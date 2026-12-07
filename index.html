@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azizi Mohammed | Conducteur Routier</title>
+  <title>Azizi Mohammed | Profil Professionnel</title>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -95,35 +96,77 @@
       letter-spacing: 0.5px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
     .card {
       background: #f9fafb;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
+      display: none;
     }
 
-    .card h3 {
-      font-size: 1rem;
+    .card.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .cert-card {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .cert-card h3, .card h3 {
+      font-size: 1.05rem;
       margin-bottom: 4px;
       color: #111827;
     }
 
-    .card .meta {
-      font-size: 0.85rem;
+    .cert-card .meta, .card .meta {
+      font-size: 0.88rem;
       color: var(--primary);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .card p {
-      font-size: 0.9rem;
+    .cert-card p, .card p {
+      font-size: 0.92rem;
       color: var(--muted);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .nav-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: #f3f4f6;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .counter {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .badges {
@@ -192,52 +235,81 @@
     <header class="header">
       <div class="avatar">AM</div>
       <h1>Azizi Mohammed</h1>
-      <p class="subtitle">Conducteur des Camions Lourds et Super Lourds</p>
+      <p class="subtitle">Agent d'Accueil Touristique Certifié &amp; Conducteur Professionnel</p>
       <p class="location">Hay El Hassani, Rue 100 N° 1, Oujda, Maroc</p>
     </header>
 
     <section class="section">
       <h2>Profil Professionnel</h2>
       <p>
-        Conducteur routier expérimenté avec plus de 17 ans d'expérience, titulaire des permis <strong>B, C, EB, EC</strong> et de la <strong>Carte Professionnelle</strong>. Rigoureux, autonome et doté d'un excellent sens des responsabilités, je maîtrise les outils de navigation (Maps) pour optimiser les trajets et assurer une gestion efficace des documents de bord.
+        Agent d'accueil touristique certifié dans le cadre du programme national <strong>KAFAA</strong> (Ministère du Tourisme &amp; CNT, Région de l'Oriental — Juin 2026) et conducteur professionnel expérimenté (permis <strong>B, C, EB, EC</strong> et carte professionnelle). Doté d'un excellent sens relationnel, d'écoute et d'organisation, j'assure l'accueil, l'orientation, l'accompagnement des visiteurs et le transport sécurisé avec rigueur et autonomie.
       </p>
     </section>
 
     <section class="section">
-      <h2>Permis & Compétences</h2>
+      <h2>Certifications Officielles</h2>
+      <div class="cert-card">
+        <h3>Certificat de l'Expérience Professionnelle — Agent d'Accueil Touristique</h3>
+        <div class="meta">Programme KAFAA (2024/2025) • Ministère du Tourisme &amp; CNT | Rabat, 1er Juin 2026</div>
+        <p>Certification officielle délivrée sur décision du jury d'évaluation de la région de l'Oriental.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Compétences &amp; Permis</h2>
       <div class="badges">
-        <span class="badge">Permis B, C, EB, EC</span>
-        <span class="badge">Carte Professionnelle</span>
+        <span class="badge">Accueil, Orientation &amp; Relation Client</span>
+        <span class="badge">Gestion des Réclamations &amp; Point d'Accueil</span>
+        <span class="badge">Permis B, C, EB, EC &amp; Carte Professionnelle</span>
         <span class="badge">Optimisation d'itinéraires (Maps)</span>
-        <span class="badge">Travail en équipe</span>
-        <span class="badge">Capacité d'adaptation</span>
-        <span class="badge">Langues : Arabe, Français, Anglais</span>
+        <span class="badge">Langues : Arabe (Maternelle), Français (Professionnel)</span>
       </div>
     </section>
 
     <section class="section">
       <h2>Expérience Professionnelle</h2>
-      <div class="grid">
+      <div id="exp-slider">
+        <div class="card active">
+          <h3>Agent d'Accueil Touristique Certifié</h3>
+          <div class="meta">Programme KAFAA • Oujda &amp; Région de l'Oriental | Certifié Juin 2026</div>
+          <p>Réception et orientation des visiteurs nationaux et internationaux, information sur les sites et circuits touristiques, gestion du point d'accueil et accompagnement personnalisé.</p>
+        </div>
+
+        <div class="card">
+          <h3>Chargé de la Relation Client &amp; Services d'Accueil</h3>
+          <div class="meta">Services aux Usagers &amp; Relation Clientèle • Oujda</div>
+          <p>Prise en charge directe du public, gestion de la satisfaction client, résolution rapide des réclamations et organisation quotidienne avec rigueur et ponctualité.</p>
+        </div>
+
         <div class="card">
           <h3>Convoyeur</h3>
           <div class="meta">Europcar • Casablanca | 2024</div>
           <p>Gestion et transport sécurisé de véhicules à travers les aéroports du Maroc dans le respect des délais.</p>
         </div>
+
         <div class="card">
           <h3>Conducteur de Camions</h3>
           <div class="meta">Particulier • Oujda | 2022 – 2023</div>
           <p>Transport de marchandises, entretien régulier des véhicules, suivi des itinéraires et gestion des documents de transport.</p>
         </div>
+
         <div class="card">
           <h3>Agent de Sécurité</h3>
           <div class="meta">Premium • Oujda | 2012 – 2019</div>
           <p>Surveillance des accès, rondes régulières, gestion des incidents et rédaction de rapports.</p>
         </div>
+
         <div class="card">
           <h3>Agent de Location de Voitures</h3>
           <div class="meta">Travelcar • Oujda | 2005 – 2011</div>
           <p>Gestion des réservations et contrats, accueil des clients et vérification de l'état des véhicules.</p>
         </div>
+      </div>
+
+      <div class="slider-controls">
+        <button class="nav-btn" onclick="changeExp(-1)">⬅ Précédent</button>
+        <span class="counter" id="exp-counter">1 / 6</span>
+        <button class="nav-btn" onclick="changeExp(1)">Next ➔</button>
       </div>
     </section>
 
@@ -246,7 +318,7 @@
       <p>Disponible pour toute opportunité professionnelle ou entretien :</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://wa.me/212774564907" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn btn-outline" href="tel:+212774564907">Appeler (07 74 56 49 07)</a>
+        <a class="btn btn-outline" href="tel:+212774564907">Appeler (+212 774-564907)</a>
         <a class="btn btn-outline" href="mailto:azizimed24@gmail.com">Email</a>
         <a class="btn btn-outline" href="https://www.linkedin.com/in/azizi-med-58a108119" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -256,5 +328,18 @@
       © 2026 Azizi Mohammed — Tous droits réservés
     </footer>
   </main>
+
+  <script>
+    let currentExp = 0;
+    const cards = document.querySelectorAll('#exp-slider .card');
+    const counter = document.getElementById('exp-counter');
+
+    function changeExp(step) {
+      cards[currentExp].classList.remove('active');
+      currentExp = (currentExp + step + cards.length) % cards.length;
+      cards[currentExp].classList.add('active');
+      counter.textContent = (currentExp + 1) + ' / ' + cards.length;
+    }
+  </script>
 </body>
 </html>

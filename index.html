@@ -198,7 +198,8 @@
       font-weight: 600;
     }
 
-    .interest-form {
+    .interest-form,
+    .vault-box {
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -272,6 +273,21 @@
 
     .btn-outline:hover {
       background: var(--soft);
+    }
+
+    .vault-msg-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .vault-msg-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 6px 0 10px;
+      white-space: pre-line;
     }
 
     footer {
@@ -414,6 +430,63 @@
       </div>
     </section>
 
+    <section class="section" id="private-vault-section">
+      <h2>🔒 Espace Privé</h2>
+      <p>Accès réservé : versions CV (PDF) et messages prêts à l'envoi.</p>
+
+      <div id="lock-box" class="vault-box">
+        <div class="form-group">
+          <label for="secret-pin">Code secret</label>
+          <input type="password" id="secret-pin" placeholder="Entrez le code secret" />
+        </div>
+        <button type="button" class="btn btn-primary" onclick="unlockVault()">🔓 Déverrouiller</button>
+        <p id="lock-msg" style="margin-top: 8px; font-size: 0.88rem; color: #b91c1c;"></p>
+      </div>
+
+      <div id="vault-content" class="vault-box" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <strong style="color: var(--primary);">Contenu privé déverrouillé</strong>
+          <button type="button" class="nav-btn" onclick="lockVault()">🔒 Verrouiller</button>
+        </div>
+
+        <h3 style="font-size: 1rem; margin-bottom: 8px;">📄 CVs (PDF)</h3>
+        <div class="actions" style="margin-top: 0; margin-bottom: 16px;">
+          <a class="btn btn-primary" href="CV-Accueil-Touristique.pdf" target="_blank" rel="noopener">CV Accueil Touristique (PDF)</a>
+          <a class="btn btn-outline" href="CV-Transport-Logistique.pdf" target="_blank" rel="noopener">CV Transport &amp; Logistique (PDF)</a>
+        </div>
+
+        <h3 style="font-size: 1rem; margin-bottom: 8px;">✉️ Messages prêts à copier</h3>
+
+        <div class="vault-msg-card">
+          <strong style="font-size: 0.9rem;">Message — Accueil Touristique &amp; Hôtellerie</strong>
+          <p id="msg-tourisme" class="vault-msg-text">Bonjour Madame / Monsieur,
+
+Agent d'accueil touristique certifié dans le cadre du programme national KAFAA (Ministère du Tourisme &amp; CNT — Région de l'Oriental, Juin 2026) et doté d'une solide expérience en relation client et accueil à Oujda, je vous partage mon profil professionnel :
+https://azizimed24-star.github.io/portfolio/
+
+Je reste à votre disposition pour un entretien ou toute opportunité.
+
+Cordialement,
+Azizi Mohammed</p>
+          <button type="button" class="nav-btn" onclick="copyText('msg-tourisme')">Copier le message</button>
+        </div>
+
+        <div class="vault-msg-card" style="margin-bottom: 0;">
+          <strong style="font-size: 0.9rem;">Message — Transport &amp; Logistique</strong>
+          <p id="msg-transport" class="vault-msg-text">Bonjour Madame / Monsieur,
+
+Je vous partage mon profil professionnel réunissant ma certification en relation client (KAFAA) ainsi que mon expérience terrain et mes permis de conduire (B, C, EB, EC / carte professionnelle) :
+https://azizimed24-star.github.io/portfolio/
+
+Disponible à Oujda pour toute opportunité en transport, logistique ou accueil.
+
+Cordialement,
+Azizi Mohammed</p>
+          <button type="button" class="nav-btn" onclick="copyText('msg-transport')">Copier le message</button>
+        </div>
+      </div>
+    </section>
+
     <footer>
       © 2026 Azizi Mohammed — Tous droits réservés
     </footer>
@@ -434,8 +507,8 @@
     function buildOfferText() {
       const name = document.getElementById('sender-name').value.trim() || 'Non précisé';
       const domain = document.getElementById('offer-type').value;
-      const msg = document.getElementById('offer-message').value.trim() || 'Intéressé par votre profil.';
-      return `Bonjour Mohammed,\nJe suis intéressé(e) par votre profil.\n- Nom / Entreprise : ${name}\n- Domaine : ${domain}\n- Message : ${msg}`;
+      const msg = document.getElementById('offer-message').value.trim() || 'Nous souhaitons échanger avec vous au sujet d\'une opportunité.';
+      return `Bonjour Mohammed,\n\n${name} vous contacte au sujet de votre profil.\n• Domaine : ${domain}\n• Détails : ${msg}`;
     }
 
     function sendInterestWhatsApp() {
@@ -450,7 +523,33 @@
       const body = encodeURIComponent(buildOfferText());
       window.location.href = `mailto:azizimed24@gmail.com?subject=${subject}&body=${body}`;
     }
+
+    const SECRET_PIN = "022007";
+
+    function unlockVault() {
+      const input = document.getElementById('secret-pin').value.trim();
+      const msg = document.getElementById('lock-msg');
+      if (input === SECRET_PIN) {
+        document.getElementById('vault-content').style.display = 'block';
+        document.getElementById('lock-box').style.display = 'none';
+        msg.textContent = '';
+      } else {
+        msg.textContent = 'Code incorrect.';
+      }
+    }
+
+    function lockVault() {
+      document.getElementById('vault-content').style.display = 'none';
+      document.getElementById('lock-box').style.display = 'block';
+      document.getElementById('secret-pin').value = '';
+    }
+
+    function copyText(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Message copié.');
+      });
+    }
   </script>
 </body>
-  </html>
-  
+</html>

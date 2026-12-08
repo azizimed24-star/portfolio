@@ -243,6 +243,22 @@
       display: block;
     }
 
+    .qr-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .qr-wrapper img {
+      width: 190px;
+      height: 190px;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 12px;
+    }
+
     footer {
       display: flex;
       align-items: center;
@@ -377,7 +393,7 @@
         <div id="pin-status" class="status-msg">الحالة: مقفل</div>
 
         <div id="vault-content" class="vault-content">
-          <div class="grid grid-2">
+          <div class="grid">
             <div class="card">
               <h3>السير الذاتية (PDF)</h3>
               <p>ملف النقل واللوجستيك وملف الاستقبال والضيافة متاحان للمشاركة المباشرة عند الطلب أو التحقق.</p>
@@ -385,6 +401,13 @@
             <div class="card">
               <h3>الرسائل الخاصة</h3>
               <p>مساحة مخصصة للملاحظات والتفاصيل الخاصة خارج الواجهة العامة.</p>
+            </div>
+            <div class="card">
+              <h3>رمز QR للقاءات المباشرة</h3>
+              <p>امسح الرمز لفتح الصفحة مباشرة على هاتف الطرف الآخر.</p>
+              <div class="qr-wrapper">
+                <img id="qr-img" alt="رمز QR لصفحة البورتفوليو" />
+              </div>
             </div>
           </div>
         </div>
@@ -409,6 +432,7 @@
 
   <script>
     const WHATSAPP_NUMBER = "212774564907";
+    const PORTFOLIO_URL = "https://azizimed24-star.github.io/portfolio/";
 
     const jobMsg = "مرحباً، اطّلعت على ملفك التعريفي وأود الاستفسار بخصوص فرصة عمل أو مهمة مهنية.";
     const serviceMsg = "مرحباً، اطّلعت على أعمالك وخدماتك وأرغب في مناقشة تفاصيل خدمة أو مشروع.";
@@ -424,9 +448,13 @@
     const pinInput = document.getElementById("pin-input");
     const pinStatus = document.getElementById("pin-status");
     const vaultContent = document.getElementById("vault-content");
+    const qrImg = document.getElementById("qr-img");
 
     unlockBtn.addEventListener("click", () => {
       if (pinInput.value.trim() === VAULT_PIN) {
+        if (!qrImg.src) {
+          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(PORTFOLIO_URL)}`;
+        }
         vaultContent.classList.add("unlocked");
         pinStatus.textContent = "الحالة: مفتوح لهذه الجلسة";
       } else {
@@ -436,5 +464,5 @@
     });
   </script>
 </body>
-                                               </html>
-                                               
+            </html>
+          

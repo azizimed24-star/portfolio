@@ -38,6 +38,50 @@
       padding: 16px;
     }
 
+    /* شريط تقدم القراءة في أعلى الصفحة */
+    .reading-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.12);
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      transition: width 0.08s linear;
+    }
+
+    /* إشعار منبثق سريع (Toast) */
+    .toast-notice {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10000;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .toast-notice.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     .container {
       max-width: 820px;
       margin: 0 auto;
@@ -273,6 +317,12 @@
   </style>
 </head>
 <body>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
+
+  <div id="toastNotice" class="toast-notice" role="status" aria-live="polite"></div>
+
   <div class="container">
     <header class="nav" aria-label="التنقل السريع">
       <a href="#hero">الرئيسية</a>
@@ -414,7 +464,7 @@
       </div>
     </section>
 
-        <footer>
+    <footer>
       <span>© 2026 محمد عزيزي — وجدة / أنجاد</span>
       <svg class="flag-svg" viewBox="0 0 900 600" role="img" aria-label="علم المغرب">
         <rect width="900" height="600" fill="#c1272d" />
@@ -428,7 +478,6 @@
       </svg>
       <span>• <a href="tel:00212774564907" style="color: inherit; text-decoration: none;">00212774564907</a> — جميع الحقوق محفوظة.</span>
     </footer>
-
   </div>
 
   <script>
@@ -444,26 +493,135 @@
     document.getElementById("wa-service").href =
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(serviceMsg)}`;
 
+    // 1) تحديث شريط تقدم القراءة أثناء التمرير
+    (function initReadingProgress() {
+      const bar = document.getElementById("readingProgressBar");
+      if (!bar) return;
+
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        bar.style.width = progress.toFixed(1) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress, { passive: true });
+      updateProgress();
+    })();
+
+    // 2) إشعار فوري عند النسخ (Toast Notification)
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotice");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2000);
+    }
+
+    async function copyTextWithToast(text, successMsg = "تم النسخ") {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = text;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        }
+        showToast(successMsg);
+      } catch (e) {
+        showToast("تعذر النسخ تلقائياً");
+      }
+    }
+
+    // 3) قفل الخزينة مع مدة صلاحية للجلسة (30 دقيقة) + دعم مفتاح Enter
     const VAULT_PIN = "022007";
+    const PIN_SESSION_KEY = "vault_pin_session_v1";
+    const PIN_TTL_MS = 30 * 60 * 1000; // 30 دقيقة
+
     const unlockBtn = document.getElementById("unlock-btn");
     const pinInput = document.getElementById("pin-input");
     const pinStatus = document.getElementById("pin-status");
     const vaultContent = document.getElementById("vault-content");
     const qrImg = document.getElementById("qr-img");
 
-    unlockBtn.addEventListener("click", () => {
-      if (pinInput.value.trim() === VAULT_PIN) {
-        if (!qrImg.src) {
-          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(PORTFOLIO_URL)}`;
+    let expiryTimeout = null;
+
+    function ensureQrLoaded() {
+      if (qrImg && !qrImg.src) {
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(PORTFOLIO_URL)}`;
+      }
+    }
+
+    function lockVault(message = "الحالة: مقفل") {
+      clearTimeout(expiryTimeout);
+      sessionStorage.removeItem(PIN_SESSION_KEY);
+      vaultContent.classList.remove("unlocked");
+      pinStatus.textContent = message;
+    }
+
+    function unlockVault(durationMs = PIN_TTL_MS, showSuccessToast = true) {
+      ensureQrLoaded();
+      const expiresAt = Date.now() + durationMs;
+      sessionStorage.setItem(PIN_SESSION_KEY, JSON.stringify({ expiresAt }));
+      vaultContent.classList.add("unlocked");
+      pinStatus.textContent = "الحالة: مفتوح (صالح لمدة 30 دقيقة)";
+
+      clearTimeout(expiryTimeout);
+      expiryTimeout = setTimeout(() => {
+        lockVault("الحالة: مقفل (انتهت صلاحية الجلسة)");
+        showToast("انتهت صلاحية جلسة الرمز السري");
+      }, durationMs);
+
+      if (showSuccessToast) {
+        showToast("تم فتح القفل بنجاح");
+      }
+    }
+
+    function restoreVaultSession() {
+      try {
+        const raw = sessionStorage.getItem(PIN_SESSION_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.expiresAt === "number") {
+          const remaining = parsed.expiresAt - Date.now();
+          if (remaining > 0) {
+            unlockVault(remaining, false);
+            return;
+          }
         }
-        vaultContent.classList.add("unlocked");
-        pinStatus.textContent = "الحالة: مفتوح لهذه الجلسة";
+      } catch (e) {}
+      lockVault("الحالة: مقفل");
+    }
+
+    function handlePinSubmit() {
+      if (pinInput.value.trim() === VAULT_PIN) {
+        unlockVault(PIN_TTL_MS, true);
       } else {
-        vaultContent.classList.remove("unlocked");
-        pinStatus.textContent = "الرمز غير صحيح، حاول مرة أخرى.";
+        lockVault("الرمز غير صحيح، حاول مرة أخرى.");
+        showToast("الرمز السري غير صحيح");
+      }
+    }
+
+    unlockBtn.addEventListener("click", handlePinSubmit);
+
+    pinInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        handlePinSubmit();
       }
     });
+
+    restoreVaultSession();
   </script>
 </body>
-            </html>
-          
+    </html>
+  

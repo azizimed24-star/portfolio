@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -682,4 +683,98 @@
 
     function restoreVaultSession() {
       try {
-        const raw = sessionStorage.getItem(PIN
+        const raw = sessionStorage.getItem(PIN_SESSION_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.expiresAt === "number") {
+          const remaining = parsed.expiresAt - Date.now();
+          if (remaining > 0) {
+            unlockVault(remaining, false);
+            return;
+          }
+        }
+      } catch (e) {}
+      lockVault("الحالة: مقفل");
+    }
+
+    function handlePinSubmit() {
+      if (pinInput.value.trim() === VAULT_PIN) {
+        unlockVault(PIN_TTL_MS, true);
+      } else {
+        lockVault("الرمز غير صحيح، حاول مرة أخرى.");
+        showToast("الرمز السري غير صحيح");
+      }
+    }
+
+    unlockBtn.addEventListener("click", handlePinSubmit);
+
+    pinInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        handlePinSubmit();
+      }
+    });
+
+    restoreVaultSession();
+
+    // 4) المساعد التفاعلي المحلي للزوار + شارة المساعدة الذكية في الفوتر
+    (function initLocalAssistant() {
+      const chips = document.querySelectorAll(".assistant-chip");
+      const replyText = document.getElementById("assistantText");
+      const waLink = document.getElementById("assistantWaLink");
+      const sectionLink = document.getElementById("assistantSectionLink");
+      const aiBadge = document.getElementById("aiAssistanceBadge");
+
+      const topics = {
+        experience: {
+          text: "تتركز الخبرة في النقل واللوجستيك والقيادة، والاستقبال وخدمة الضيوف وتأمين المنشآت، إضافة إلى بناء صفحات ويب تفاعلية وإنتاج المحتوى الرقمي.",
+          waText: "مرحباً، اطّلعت على خبراتك وأود الاستفسار عن تفاصيل المسار المهني.",
+          href: "#career",
+          label: "عرض الخبرات"
+        },
+        services: {
+          text: "تشمل الخدمات تطوير صفحات وتطبيقات ويب تفاعلية خفيفة، وإنتاج الفيديو والمونتاج والصوت، ودعم المهام التشغيلية واللوجستية.",
+          waText: "مرحباً، أود الاستفسار عن تنفيذ خدمة رقمية أو مهمة تشغيلية.",
+          href: "#services",
+          label: "عرض الخدمات"
+        },
+        location: {
+          text: "التواجد الأساسي للعمل الميداني والفرص المهنية في وجدة / أنجاد، مع إمكانية التواصل عن بُعد بخصوص الخدمات الرقمية.",
+          waText: "مرحباً، أستفسر بخصوص التواجد والعمل في وجدة / أنجاد.",
+          href: "#hero",
+          label: "العودة للرئيسية"
+        },
+        contact: {
+          text: "التواصل المباشر يتم عبر واتساب للفرص المهنية أو طلب الخدمات والمشاريع، كما يمكن الوصول إلى رقم الهاتف مباشرة في أسفل الصفحة.",
+          waText: jobMsg,
+          href: "#contact",
+          label: "قسم واتساب"
+        }
+      };
+
+      function applyTopic(key) {
+        const item = topics[key];
+        if (!item) return;
+        replyText.textContent = item.text;
+        waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(item.waText)}`;
+        sectionLink.href = item.href;
+        sectionLink.textContent = item.label;
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          applyTopic(chip.dataset.topic);
+        });
+      });
+
+      applyTopic("experience");
+
+      if (aiBadge) {
+        aiBadge.addEventListener("click", () => {
+          showToast("تنظيم وتطوير الواجهة بمساعدة شخصية بالذكاء الاصطناعي");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

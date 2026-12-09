@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -36,7 +35,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
-      padding: 16px;
+      padding: 16px 16px 88px;
     }
 
     /* شريط تقدم القراءة في أعلى الصفحة */
@@ -61,7 +60,7 @@
     /* إشعار منبثق سريع (Toast) */
     .toast-notice {
       position: fixed;
-      bottom: 20px;
+      bottom: 84px;
       left: 50%;
       transform: translate(-50%, 16px);
       background: #0f172a;
@@ -304,26 +303,124 @@
       border-radius: 12px;
     }
 
-    /* المساعد التفاعلي المحلي للزوار */
-    .assistant-box {
+    /* زر الدعم العائم على نمط المنصات الحديثة مع سماعات وميكروفون */
+    .support-fab {
+      position: fixed;
+      bottom: 18px;
+      inset-inline-start: 18px;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #06253a;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.42);
       display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 950;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .support-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(56, 189, 248, 0.48);
+    }
+
+    .support-fab:active {
+      transform: scale(0.95);
+    }
+
+    .support-panel {
+      position: fixed;
+      bottom: 82px;
+      inset-inline-start: 18px;
+      width: min(350px, calc(100vw - 36px));
+      background: #141e33;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      z-index: 960;
+      display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .support-panel.open {
+      display: flex;
+    }
+
+    .support-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .support-agent-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .support-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .support-agent-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .support-agent-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .support-close-btn {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .support-close-btn:hover {
+      color: var(--text);
     }
 
     .assistant-prompts {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .assistant-chip {
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.8);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       cursor: pointer;
       transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
@@ -335,25 +432,25 @@
     }
 
     .assistant-reply {
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.75);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 0.93rem;
-      color: var(--text);
-    }
-
-    .assistant-reply p {
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.84rem;
       color: var(--muted);
-      margin-top: 6px;
-      margin-bottom: 12px;
     }
 
     .assistant-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .assistant-actions .btn {
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
     }
 
     footer {
@@ -400,7 +497,6 @@
       <a href="#services">الخدمات</a>
       <a href="#contact">واتساب</a>
       <a href="#vault">الخزينة</a>
-      <a href="#assistant">المساعد</a>
     </header>
 
     <!-- القسم 1: الواجهة الرئيسية -->
@@ -535,29 +631,6 @@
       </div>
     </section>
 
-    <!-- القسم 6: المساعد التفاعلي السريع -->
-    <section id="assistant">
-      <h2>المساعد التفاعلي (إرشاد سريع)</h2>
-      <p class="section-desc">اختر سؤالاً جاهزاً للحصول على إجابة فورية وتوجيه مباشر نحو القسم المناسب أو واتساب.</p>
-      <div class="assistant-box">
-        <div class="assistant-prompts" role="group" aria-label="أسئلة سريعة">
-          <button type="button" class="assistant-chip" data-topic="experience">ما هي أبرز خبراتك؟</button>
-          <button type="button" class="assistant-chip" data-topic="services">ما الخدمات التي تقدمها؟</button>
-          <button type="button" class="assistant-chip" data-topic="location">أين تتواجد للعمل؟</button>
-          <button type="button" class="assistant-chip" data-topic="contact">كيف أتواصل معك؟</button>
-        </div>
-
-        <div id="assistantReply" class="assistant-reply" aria-live="polite">
-          <strong>مساعد الصفحة</strong>
-          <p id="assistantText">اضغط على أي سؤال في الأعلى لعرض التفاصيل مباشرة أو الانتقال للتواصل عبر واتساب.</p>
-          <div class="assistant-actions">
-            <a id="assistantWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">متابعة عبر واتساب</a>
-            <a id="assistantSectionLink" href="#career" class="btn btn-secondary">الانتقال للقسم</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <footer>
       <span>© 2026 محمد عزيزي — وجدة / أنجاد</span>
       <svg class="flag-svg" viewBox="0 0 900 600" role="img" aria-label="علم المغرب">
@@ -573,6 +646,61 @@
       <span>• <a href="tel:00212774564907" style="color: inherit; text-decoration: none;">00212774564907</a> — جميع الحقوق محفوظة.</span>
       <button type="button" id="aiAssistanceBadge" class="ai-badge-btn">بمساعدة شخصية بالذكاء الاصطناعي (AI)</button>
     </footer>
+  </div>
+
+  <!-- زر الدعم العائم بأيقونة سماعات وميكروفون -->
+  <button
+    type="button"
+    id="supportFab"
+    class="support-fab"
+    aria-label="فتح المساعد السريع"
+    aria-expanded="false"
+    title="إرشاد سريع"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+      <rect x="2" y="13" width="4" height="6" rx="1.5" />
+      <rect x="18" y="13" width="4" height="6" rx="1.5" />
+      <path d="M18 19a4 4 0 0 1-4 2h-2" />
+      <circle cx="10" cy="21" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  </button>
+
+  <!-- نافذة الإرشاد السريع المنبثقة -->
+  <div id="supportPanel" class="support-panel" role="dialog" aria-label="المساعد السريع">
+    <div class="support-panel-head">
+      <div class="support-agent-info">
+        <div class="support-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+            <rect x="2" y="13" width="4" height="6" rx="1.5" />
+            <rect x="18" y="13" width="4" height="6" rx="1.5" />
+            <path d="M18 19a4 4 0 0 1-4 2h-2" />
+          </svg>
+        </div>
+        <div>
+          <div class="support-agent-title">إرشاد سريع</div>
+          <div class="support-agent-sub">مساعد محلي • توجيه فوري</div>
+        </div>
+      </div>
+      <button type="button" id="supportCloseBtn" class="support-close-btn" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="assistant-prompts" role="group" aria-label="أسئلة سريعة">
+      <button type="button" class="assistant-chip" data-topic="experience">الخبرات</button>
+      <button type="button" class="assistant-chip" data-topic="services">الخدمات</button>
+      <button type="button" class="assistant-chip" data-topic="location">وجدة / أنجاد</button>
+      <button type="button" class="assistant-chip" data-topic="contact">التواصل</button>
+    </div>
+
+    <div id="assistantText" class="assistant-reply">
+      اختر موضوعاً سريعاً لعرض ملخصه أو الانتقال مباشرة إلى واتساب.
+    </div>
+
+    <div class="assistant-actions">
+      <a id="assistantWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">واتساب</a>
+      <a id="assistantSectionLink" href="#career" class="btn btn-secondary">عرض القسم</a>
+    </div>
   </div>
 
   <script>
@@ -717,8 +845,11 @@
 
     restoreVaultSession();
 
-    // 4) المساعد التفاعلي المحلي للزوار + شارة المساعدة الذكية في الفوتر
-    (function initLocalAssistant() {
+    // 4) زر الدعم العائم والمساعد المحلي المنبثق + شارة الذكاء الاصطناعي في الفوتر
+    (function initFloatingSupport() {
+      const fab = document.getElementById("supportFab");
+      const panel = document.getElementById("supportPanel");
+      const closeBtn = document.getElementById("supportCloseBtn");
       const chips = document.querySelectorAll(".assistant-chip");
       const replyText = document.getElementById("assistantText");
       const waLink = document.getElementById("assistantWaLink");
@@ -727,28 +858,28 @@
 
       const topics = {
         experience: {
-          text: "تتركز الخبرة في النقل واللوجستيك والقيادة، والاستقبال وخدمة الضيوف وتأمين المنشآت، إضافة إلى بناء صفحات ويب تفاعلية وإنتاج المحتوى الرقمي.",
+          text: "خبرة في النقل واللوجستيك والقيادة، والاستقبال وخدمة الضيوف وتأمين المنشآت، إضافة إلى بناء صفحات ويب تفاعلية وإنتاج المحتوى الرقمي.",
           waText: "مرحباً، اطّلعت على خبراتك وأود الاستفسار عن تفاصيل المسار المهني.",
           href: "#career",
-          label: "عرض الخبرات"
+          label: "الخبرات"
         },
         services: {
-          text: "تشمل الخدمات تطوير صفحات وتطبيقات ويب تفاعلية خفيفة، وإنتاج الفيديو والمونتاج والصوت، ودعم المهام التشغيلية واللوجستية.",
+          text: "تطوير صفحات وتطبيقات ويب تفاعلية، إنتاج الفيديو والمونتاج والصوت، ودعم المهام التشغيلية واللوجستية.",
           waText: "مرحباً، أود الاستفسار عن تنفيذ خدمة رقمية أو مهمة تشغيلية.",
           href: "#services",
-          label: "عرض الخدمات"
+          label: "الخدمات"
         },
         location: {
-          text: "التواجد الأساسي للعمل الميداني والفرص المهنية في وجدة / أنجاد، مع إمكانية التواصل عن بُعد بخصوص الخدمات الرقمية.",
+          text: "متاح للعمل الميداني والفرص المهنية في وجدة / أنجاد، مع إمكانية متابعة الخدمات الرقمية عن بُعد.",
           waText: "مرحباً، أستفسر بخصوص التواجد والعمل في وجدة / أنجاد.",
           href: "#hero",
-          label: "العودة للرئيسية"
+          label: "الرئيسية"
         },
         contact: {
-          text: "التواصل المباشر يتم عبر واتساب للفرص المهنية أو طلب الخدمات والمشاريع، كما يمكن الوصول إلى رقم الهاتف مباشرة في أسفل الصفحة.",
+          text: "التواصل المباشر عبر واتساب لفرص العمل أو طلب الخدمات والمشاريع، مع إمكانية الاتصال المباشر بالرقم في الأسفل.",
           waText: jobMsg,
           href: "#contact",
-          label: "قسم واتساب"
+          label: "واتساب"
         }
       };
 
@@ -759,6 +890,21 @@
         waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(item.waText)}`;
         sectionLink.href = item.href;
         sectionLink.textContent = item.label;
+      }
+
+      function togglePanel(forceOpen) {
+        if (!panel || !fab) return;
+        const willOpen = typeof forceOpen === "boolean" ? forceOpen : !panel.classList.contains("open");
+        panel.classList.toggle("open", willOpen);
+        fab.setAttribute("aria-expanded", String(willOpen));
+      }
+
+      if (fab) {
+        fab.addEventListener("click", () => togglePanel());
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => togglePanel(false));
       }
 
       chips.forEach((chip) => {

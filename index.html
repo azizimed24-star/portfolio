@@ -38,7 +38,6 @@
       padding: 16px 16px 88px;
     }
 
-    /* شريط تقدم القراءة في أعلى الصفحة */
     .reading-progress-wrap {
       position: fixed;
       top: 0;
@@ -57,7 +56,6 @@
       transition: width 0.08s linear;
     }
 
-    /* إشعار منبثق سريع (Toast) */
     .toast-notice {
       position: fixed;
       bottom: 84px;
@@ -303,7 +301,6 @@
       border-radius: 12px;
     }
 
-    /* زر الدعم العائم على نمط المنصات الحديثة مع سماعات وميكروفون */
     .support-fab {
       position: fixed;
       bottom: 18px;
@@ -460,6 +457,252 @@
       gap: 8px;
       flex-wrap: wrap;
       text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 12px 0 24px;
+    }
+
+    .ai-badge-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      width: 100%;
+    }
+
+    .ai-badge-btn:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+  </div>
+
+  <div id="toastNotice" class="toast-notice" role="status" aria-live="polite"></div>
+
+  <div class="container">
+    <header class="nav" aria-label="التنقل السريع">
+      <a href="#hero">الرئيسية</a>
+      <a href="#career">الخبرات</a>
+      <a href="#services">الخدمات</a>
+      <a href="#contact">واتساب</a>
+      <a href="#vault">الخزينة</a>
+    </header>
+
+    <!-- القسم 1: الواجهة الرئيسية -->
+    <section id="hero" class="hero">
+      <div class="location-badge">
+        <svg class="flag-svg" viewBox="0 0 900 600" role="img" aria-label="علم المغرب">
+          <rect width="900" height="600" fill="#c1272d" />
+          <polygon
+            points="450,174 485,282 598,282 507,348 542,456 450,390 358,456 393,348 302,282 415,282"
+            fill="none"
+            stroke="#006233"
+            stroke-width="22"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>وجدة / أنجاد</span>
+      </div>
+      <h1>خبرة تشغيلية وميدانية في النقل واللوجستيك وخدمة الضيوف، إلى جانب مشاريع وخدمات رقمية عملية.</h1>
+      <p>متاح للفرص المهنية والعمل التشغيلي المنضبط في وجدة / أنجاد، وكذلك لتنفيذ خدمات ومشاريع رقمية للعملاء بتواصل مباشر وسريع.</p>
+      <div class="btn-group">
+        <a href="#career" class="btn btn-primary">الفرص المهنية والخبرات</a>
+        <a href="#services" class="btn btn-secondary">الخدمات والمشاريع</a>
+      </div>
+    </section>
+
+    <!-- القسم 2: المسار المهني والخبرات -->
+    <section id="career">
+      <h2>المسار المهني والخبرات</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>النقل واللوجستيك والقيادة</h3>
+          <p>خبرة في القيادة والعمليات الميدانية، والالتزام بالمسارات والمواعيد، والعمل ضمن معايير السلامة والانضباط.</p>
+        </div>
+        <div class="card">
+          <h3>الاستقبال وخدمة الضيوف وتأمين المنشآت</h3>
+          <p>خبرة في استقبال الضيوف والزوار، وحماية المنشآت والمواقع، والعمل بنظام الورديات بجدية ومسؤولية.</p>
+        </div>
+        <div class="card">
+          <h3>المهارات الرقمية وإنتاج المحتوى</h3>
+          <p>خبرة عملية في بناء صفحات وتطبيقات ويب تفاعلية، وإنتاج الفيديوهات والمؤثرات الصوتية والعروض الرقمية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم 3: الخدمات والمشاريع -->
+    <section id="services">
+      <h2>الخدمات والمشاريع</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>مشاريع وصفحات ويب تفاعلية</h3>
+          <p>تصميم وتطوير صفحات تعريفية وتطبيقات تفاعلية خفيفة (مثل مشروع 2026 Unwrapped وصفحة البورتفوليو) ونشرها عبر الإنترنت.</p>
+        </div>
+        <div class="card">
+          <h3>إنتاج الفيديو والمونتاج والصوت</h3>
+          <p>إعداد مقاطع فيديو قصيرة، مونتاج بصري وصوتي، وإضافة مؤثرات حديثة مناسبة للمنصات الرقمية.</p>
+        </div>
+        <div class="card">
+          <h3>مهام تشغيلية وخدمات لوجستية</h3>
+          <p>دعم العمليات الميدانية والنقل والخدمات المرتبطة بالضيافة والمنشآت حسب طبيعة الطلب.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم 4: التواصل المباشر عبر واتساب -->
+    <section id="contact">
+      <h2>تواصل مباشر عبر واتساب</h2>
+      <p class="section-desc">اختر طبيعة استفسارك لإرسال رسالة منظمة ومباشرة دون تعقيد.</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>مسار التوظيف والفرص المهنية</h3>
+          <p style="margin-bottom: 12px;">للتواصل بخصوص الشواغر الوظيفية والمهام التشغيلية.</p>
+          <a
+            id="wa-job"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
+          >استفسار عن فرصة عمل</a>
+        </div>
+        <div class="card">
+          <h3>مسار الخدمات والمشاريع</h3>
+          <p style="margin-bottom: 12px;">لمناقشة تنفيذ خدمة رقمية أو مشروع أو مهمة خاصة.</p>
+          <a
+            id="wa-service"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >طلب خدمة أو مشروع</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم 5: الخزينة المحمية برقم PIN -->
+    <section id="vault">
+      <h2>الوصول المحمي (PIN)</h2>
+      <p class="section-desc">هذا القسم مخصص للوصول المحمي برقم سري. تسليم السير الذاتية والوثائق الرسمية يتم أيضاً بشكل مباشر عند التواصل أو على أرض الواقع.</p>
+      <div class="vault-box">
+        <div class="pin-row">
+          <input
+            type="password"
+            id="pin-input"
+            class="pin-input"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="أدخل الرمز السري"
+            aria-label="أدخل الرمز السري"
+          />
+          <button type="button" id="unlock-btn" class="btn btn-secondary">فتح القفل</button>
+        </div>
+        <div id="pin-status" class="status-msg">الحالة: مقفل</div>
+
+        <div id="vault-content" class="vault-content">
+          <div class="grid">
+            <div class="card">
+              <h3>السير الذاتية (PDF)</h3>
+              <p>ملف النقل واللوجستيك وملف الاستقبال والضيافة متاحان للمشاركة المباشرة عند الطلب أو التحقق.</p>
+              <div class="cv-actions" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+                <a
+                  href="./CV-Transport-Logistique.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="color: #ffffff; background-color: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); padding: 8px 14px; border-radius: 10px; text-decoration: none; display: inline-block; font-weight: 600; font-size: 0.9rem;"
+                >
+                  سيرة النقل واللوجستيك (PDF)
+                </a>
+                <a
+                  href="./CV-Accueil-Touristique.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="color: #ffffff; background-color: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); padding: 8px 14px; border-radius: 10px; text-decoration: none; display: inline-block; font-weight: 600; font-size: 0.9rem;"
+                >
+                  سيرة الاستقبال والضيافة (PDF)
+                </a>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>الرسائل الخاصة</h3>
+              <p>مساحة مخصصة للملاحظات والتفاصيل الخاصة خارج الواجهة العامة.</p>
+              <div style="margin-top: 12px;">
+                <button
+                  type="button"
+                  onclick="togglePrivateMsgModal()"
+                  style="color: #ffffff; background-color: rgba(148, 163, 184, 0.16); border: 1px solid rgba(148, 163, 184, 0.35); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem;"
+                >
+                  فتح نافذة الرسائل الخاصة
+                </button>
+              </div>
+
+              <div
+                id="private-msg-modal"
+                style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(148, 163, 184, 0.25);"
+              >
+                <label for="private-msg-input" style="display: block; margin-bottom: 6px; color: #f8fafc; font-size: 0.9rem;">
+                  اكتب الرسالة أو الملاحظة:
+                </label>
+                <textarea
+                  id="private-msg-input"
+                  rows="3"
+                  placeholder="اكتب رسالتك هنا..."
+                  style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.25); background-color: #0f172a; color: #f8fafc; font-family: inherit; font-size: 0.9rem; resize: vertical;"
+                ></textarea>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                  <button
+                    type="button"
+                    onclick="sendPrivateMessage('النقل واللوجستيك')"
+                    style="color: #082f49; background-color: #38bdf8; border: none; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.88rem;"
+                  >
+                    إرسال للنقل واللوجستيك
+                  </button>
+                  <button
+                    type="button"
+                    onclick="sendPrivateMessage('الاستقبال والضيافة')"
+                    style="color: #052e16; background-color: #22c55e; border: none; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.88rem;"
+                  >
+                    إرسال للاستقبال والضيافة
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>رمز QR للقاءات المباشرة</h3>
+              <p>امسح الرمز لفتح الصفحة مباشرة على هاتف الطرف الآخر.</p>
+              <div class="qr-wrapper">
+                <img id="qr-img" alt="رمز QR لصفحة البورتفوليو" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 محمد عزيزي — وجدة / أنجاد</span>
+      <svg class="flag-svg" viewBox="0 0 900 600" role="img" aria-label="علم المغرب">
+        <rect width="900" height="600" fill="#c1272d" />
+        <polygon
+          points="450,174 485,282 598,282 507,348 542,456 450,390 358,456 393,348 302,282 415,282"
+          fill="none"
+          stroke="#006233"
+          stroke-width="22"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span>• <a href="tel:00212774564907" style="color: inherit; text-decoration: none;">00212774564907</a> — جميع الحقوق محفوظة.</span>
+      <button type="button" id="aiAssistanceBadge" class="ai-badge-btn"center;
       color: var(--muted);
       font-size: 0.85rem;
       padding: 12px 0 24px;

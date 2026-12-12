@@ -503,4 +503,39 @@
           <polygon
             points="450,174 485,282 598,282 507,348 542,456 450,390 358,456 393,348 302,282 415,282"
             fill="none"
-            
+       const VAULT_PIN = "022007";
+
+    const pinInput = document.getElementById("pin-input");
+    const unlockBtn = document.getElementById("unlock-btn");
+    const pinStatus = document.getElementById("pin-status");
+    const vaultContent = document.getElementById("vault-content");
+
+    function handleUnlockVault() {
+      if (!pinInput || !vaultContent || !pinStatus) return;
+      const enteredPin = pinInput.value.trim();
+      if (enteredPin === VAULT_PIN) {
+        vaultContent.classList.add("unlocked");
+        pinStatus.textContent = "الحالة: مفتوح";
+        showToast("تم فتح الخزينة بنجاح.");
+      } else {
+        vaultContent.classList.remove("unlocked");
+        pinStatus.textContent = "الحالة: مقفل — الرمز السري غير صحيح";
+        showToast("الرمز السري غير صحيح.");
+      }
+    }
+
+    if (unlockBtn) {
+      unlockBtn.addEventListener("click", handleUnlockVault);
+    }
+
+    if (pinInput) {
+      pinInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          handleUnlockVault();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+         

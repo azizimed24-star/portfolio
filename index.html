@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الملف التعريفي والخدمات | محمد عزيزي</title>
+  <title data-i18n="pageTitle">الملف التعريفي والخدمات | محمد عزيزي</title>
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://azizimed24-star.github.io/portfolio/" />
+  <meta property="og:url" content="https://azizimed24-star.github.io/azizi-med/" />
   <meta property="og:title" content="محمد عزيزي | النقل واللوجستيك وخدمة الضيوف وخدمات رقمية (وجدة / أنجاد)" />
   <meta property="og:description" content="متاح للفرص المهنية والعمل الميداني في وجدة / أنجاد، وتنفيذ مشاريع وصفحات ويب ومونتاج رقمي بتواصل مباشر عبر واتساب." />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-hover: #273549;
+      --bg: #090d16;
+      --card: #121a2a;
+      --card-hover: #19243b;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --border: rgba(148, 163, 184, 0.18);
+      --accent: #f59e0b;
+      --accent-2: #10b981;
+      --border: rgba(245, 158, 11, 0.22);
     }
 
     * {
@@ -26,48 +26,29 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
-      padding: 16px 16px 88px;
-    }
-
-    .reading-progress-wrap {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: rgba(148, 163, 184, 0.12);
-      z-index: 9999;
-      pointer-events: none;
-    }
-
-    .reading-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-2), var(--accent));
-      transition: width 0.08s linear;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 14px 92px;
     }
 
     .toast-notice {
       position: fixed;
-      bottom: 84px;
+      top: 18px;
       left: 50%;
-      transform: translate(-50%, 16px);
-      background: #0f172a;
+      transform: translate(-50%, -16px);
+      background: #090d16;
       color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      border: 1px solid rgba(245, 158, 11, 0.5);
       padding: 10px 16px;
       border-radius: 10px;
       font-size: 0.85rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
       opacity: 0;
       pointer-events: none;
       z-index: 10000;
@@ -81,65 +62,137 @@
     }
 
     .container {
+      width: 100%;
       max-width: 820px;
       margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
-    header.nav {
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      background: rgba(30, 41, 59, 0.9);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(18, 26, 42, 0.94);
       border: 1px solid var(--border);
       padding: 8px;
       border-radius: 14px;
-      position: sticky;
-      top: 10px;
-      z-index: 20;
       backdrop-filter: blur(8px);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
-    header.nav a {
-      color: var(--text);
-      text-decoration: none;
+    header.top-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #1c1917;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
       font-size: 0.84rem;
-      padding: 5px 10px;
-      border-radius: 8px;
-      transition: background 0.2s;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    header.nav a:hover {
+    .tab-btn:hover {
       background: var(--card-hover);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.5);
       color: var(--accent);
     }
 
-    section {
+    .tab-panel {
+      display: none;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px 20px;
-      margin-bottom: 18px;
+      animation: panelFadeIn 0.24s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .hero {
       text-align: center;
-      padding: 32px 20px;
+      padding: 28px 18px;
     }
 
     .location-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(9, 13, 22, 0.85);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
     }
 
     .flag-svg {
@@ -151,7 +204,7 @@
     }
 
     .hero h1 {
-      font-size: 1.6rem;
+      font-size: 1.48rem;
       margin-bottom: 12px;
       line-height: 1.45;
     }
@@ -159,23 +212,27 @@
     .hero p {
       color: var(--muted);
       margin-bottom: 22px;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       justify-content: center;
     }
 
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       text-decoration: none;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
+      font-family: inherit;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       border: none;
       transition: transform 0.15s, opacity 0.2s;
@@ -187,11 +244,11 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #082f49;
+      color: #1c1917;
     }
 
     .btn-secondary {
-      background: transparent;
+      background: rgba(9, 13, 22, 0.78);
       color: var(--text);
       border: 1px solid var(--border);
     }
@@ -201,16 +258,35 @@
       color: #052e16;
     }
 
-    h2 {
-      font-size: 1.25rem;
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.22rem;
       color: var(--accent);
+    }
+
+    .panel-step-badge {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(9, 13, 22, 0.85);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
 
     .section-desc {
       color: var(--muted);
       margin-bottom: 16px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .grid {
@@ -229,7 +305,7 @@
     }
 
     .card {
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(9, 13, 22, 0.72);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
@@ -246,6 +322,16 @@
       font-size: 0.92rem;
     }
 
+    .panel-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
     .vault-box {
       display: flex;
       flex-direction: column;
@@ -260,7 +346,7 @@
     }
 
     .pin-input {
-      background: #0f172a;
+      background: #090d16;
       border: 1px solid var(--border);
       color: var(--text);
       padding: 10px 14px;
@@ -294,24 +380,64 @@
     }
 
     .qr-wrapper img {
-      width: 190px;
-      height: 190px;
+      width: 185px;
+      height: 185px;
       background: #ffffff;
       padding: 10px;
       border-radius: 12px;
     }
 
+    nav.bottom-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, calc(100vw - 24px));
+      background: rgba(9, 13, 22, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      z-index: 900;
+    }
+
+    .dock-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 7px 4px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s ease;
+    }
+
+    .dock-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+    }
+
     .support-fab {
       position: fixed;
-      bottom: 18px;
-      inset-inline-start: 18px;
-      width: 54px;
-      height: 54px;
+      bottom: 78px;
+      inset-inline-start: 16px;
+      width: 50px;
+      height: 50px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), #0284c7);
-      color: #06253a;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.42);
+      background: linear-gradient(135deg, var(--accent), #d97706);
+      color: #1c1917;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.42);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -320,25 +446,20 @@
       transition: transform 0.18s ease, box-shadow 0.2s ease;
     }
 
-    .support-fab:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(56, 189, 248, 0.48);
-    }
-
     .support-fab:active {
       transform: scale(0.95);
     }
 
     .support-panel {
       position: fixed;
-      bottom: 82px;
-      inset-inline-start: 18px;
-      width: min(350px, calc(100vw - 36px));
-      background: #141e33;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      bottom: 138px;
+      inset-inline-start: 16px;
+      width: min(350px, calc(100vw - 32px));
+      background: #121a2a;
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       z-index: 960;
       display: none;
       flex-direction: column;
@@ -368,8 +489,8 @@
       width: 34px;
       height: 34px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
       color: var(--accent);
       display: flex;
       align-items: center;
@@ -390,7 +511,7 @@
     }
 
     .support-close-btn {
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(9, 13, 22, 0.85);
       color: var(--muted);
       border: 1px solid var(--border);
       width: 28px;
@@ -412,14 +533,13 @@
     }
 
     .assistant-chip {
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(9, 13, 22, 0.85);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 6px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
 
     .assistant-chip:hover {
@@ -429,7 +549,7 @@
     }
 
     .assistant-reply {
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(9, 13, 22, 0.85);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 12px;
@@ -458,15 +578,16 @@
       flex-wrap: wrap;
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
-      padding: 12px 0 24px;
+      font-size: 0.82rem;
+      padding: 16px 0 8px;
+      margin-top: auto;
     }
 
     .ai-badge-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
       padding: 2px 6px;
       border-radius: 6px;
@@ -481,23 +602,29 @@
   </style>
 </head>
 <body>
-  <div class="reading-progress-wrap" aria-hidden="true">
-    <div id="readingProgressBar" class="reading-progress-bar"></div>
-  </div>
-
   <div id="toastNotice" class="toast-notice" role="status" aria-live="polite"></div>
 
   <div class="container">
-    <header class="nav" aria-label="التنقل السريع">
-      <a href="#hero">الرئيسية</a>
-      <a href="#career">الخبرات</a>
-      <a href="#services">الخدمات</a>
-      <a href="#contact">واتساب</a>
-      <a href="#vault">الخزينة</a>
-    </header>
+    <div class="top-bar">
+      <header class="top-tabs" role="tablist" aria-label="أقسام الصفحة">
+        <button type="button" class="tab-btn active" data-target="hero" data-i18n="navHome">الرئيسية</button>
+        <button type="button" class="tab-btn" data-target="career" data-i18n="navCareer">الخبرات</button>
+        <button type="button" class="tab-btn" data-target="services" data-i18n="navServices">الخدمات</button>
+        <button type="button" class="tab-btn" data-target="contact" data-i18n="navContact">واتساب</button>
+        <button type="button" class="tab-btn" data-target="vault" data-i18n="navVault">الخزينة</button>
+      </header>
 
-    <section id="hero" class="hero">
+      <div class="lang-switcher" role="group" aria-label="تغيير اللغة">
+        <button type="button" class="lang-btn active" data-lang="ar">AR</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <!-- الجزء 1: الرئيسية -->
+    <section id="hero" class="tab-panel hero active" role="tabpanel">
       <div class="location-badge">
+        <span class="status-dot" aria-hidden="true"></span>
         <svg class="flag-svg" viewBox="0 0 900 600" role="img" aria-label="علم المغرب">
           <rect width="900" height="600" fill="#c1272d" />
           <polygon
@@ -508,84 +635,115 @@
             stroke-linejoin="round"
           />
         </svg>
-        <span>وجدة / أنجاد</span>
+        <span data-i18n="badgeText">متاح حالياً • وجدة / أنجاد</span>
       </div>
-      <h1>خبرة تشغيلية وميدانية في النقل واللوجستيك وخدمة الضيوف، إلى جانب مشاريع وخدمات رقمية عملية.</h1>
-      <p>متاح للفرص المهنية والعمل التشغيلي المنضبط في وجدة / أنجاد، وكذلك لتنفيذ خدمات ومشاريع رقمية للعملاء بتواصل مباشر وسريع.</p>
+      <h1 data-i18n="heroTitle">خبرة تشغيلية وميدانية في النقل واللوجستيك وخدمة الضيوف، إلى جانب مشاريع وخدمات رقمية عملية.</h1>
+      <p data-i18n="heroDesc">متاح للفرص المهنية والعمل التشغيلي المنضبط في وجدة / أنجاد، وكذلك لتنفيذ خدمات ومشاريع رقمية للعملاء بتواصل مباشر وسريع.</p>
       <div class="btn-group">
-        <a href="#career" class="btn btn-primary">الفرص المهنية والخبرات</a>
-        <a href="#services" class="btn btn-secondary">الخدمات والمشاريع</a>
+        <button type="button" class="btn btn-primary" onclick="switchTab('career')" data-i18n="ctaCareer">استعراض الخبرات</button>
+        <button type="button" class="btn btn-secondary" onclick="switchTab('services')" data-i18n="ctaServices">الخدمات والمشاريع</button>
+        <button type="button" id="copyPageLinkBtn" class="btn btn-secondary" data-i18n="copyLink">نسخ رابط الصفحة</button>
       </div>
     </section>
 
-    <section id="career">
-      <h2>المسار المهني والخبرات</h2>
+    <!-- الجزء 2: الخبرات -->
+    <section id="career" class="tab-panel" role="tabpanel">
+      <div class="panel-header">
+        <h2 data-i18n="careerTitle">المسار المهني والخبرات</h2>
+        <span class="panel-step-badge" data-i18n="step2">قسم 2 من 5</span>
+      </div>
       <div class="grid">
         <div class="card">
-          <h3>النقل واللوجستيك والقيادة</h3>
-          <p>خبرة في القيادة والعمليات الميدانية، والالتزام بالمسارات والمواعيد، والعمل ضمن معايير السلامة والانضباط.</p>
+          <h3 data-i18n="c1Title">النقل واللوجستيك والقيادة</h3>
+          <p data-i18n="c1Desc">خبرة في القيادة والعمليات الميدانية، والالتزام بالمسارات والمواعيد، والعمل ضمن معايير السلامة والانضباط.</p>
         </div>
         <div class="card">
-          <h3>الاستقبال وخدمة الضيوف وتأمين المنشآت</h3>
-          <p>خبرة في استقبال الضيوف والزوار، وحماية المنشآت والمواقع، والعمل بنظام الورديات بجدية ومسؤولية.</p>
+          <h3 data-i18n="c2Title">الاستقبال وخدمة الضيوف وتأمين المنشآت</h3>
+          <p data-i18n="c2Desc">خبرة في استقبال الضيوف والزوار، وحماية المنشآت والمواقع، والعمل بنظام الورديات بجدية ومسؤولية.</p>
         </div>
         <div class="card">
-          <h3>المهارات الرقمية وإنتاج المحتوى</h3>
-          <p>خبرة عملية في بناء صفحات وتطبيقات ويب تفاعلية، وإنتاج الفيديوهات والمؤثرات الصوتية والعروض الرقمية.</p>
+          <h3 data-i18n="c3Title">المهارات الرقمية وإنتاج المحتوى</h3>
+          <p data-i18n="c3Desc">خبرة عملية في بناء صفحات وتطبيقات ويب تفاعلية، وإنتاج الفيديوهات والمؤثرات الصوتية والعروض الرقمية.</p>
         </div>
+      </div>
+      <div class="panel-nav-footer">
+        <button type="button" class="btn btn-secondary" onclick="switchTab('hero')" data-i18n="prevHome">الرئيسية</button>
+        <button type="button" class="btn btn-primary" onclick="switchTab('services')" data-i18n="nextServices">الخدمات</button>
       </div>
     </section>
 
-    <section id="services">
-      <h2>الخدمات والمشاريع</h2>
+    <!-- الجزء 3: الخدمات -->
+    <section id="services" class="tab-panel" role="tabpanel">
+      <div class="panel-header">
+        <h2 data-i18n="servicesTitle">الخدمات والمشاريع</h2>
+        <span class="panel-step-badge" data-i18n="step3">قسم 3 من 5</span>
+      </div>
       <div class="grid">
         <div class="card">
-          <h3>مشاريع وصفحات ويب تفاعلية</h3>
-          <p>تصميم وتطوير صفحات تعريفية وتطبيقات تفاعلية خفيفة (مثل مشروع 2026 Unwrapped وصفحة البورتفوليو) ونشرها عبر الإنترنت.</p>
+          <h3 data-i18n="s1Title">مشاريع وصفحات ويب تفاعلية</h3>
+          <p data-i18n="s1Desc">تصميم وتطوير صفحات تعريفية وتطبيقات تفاعلية خفيفة (مثل مشروع 2026 Unwrapped وصفحة البورتفوليو) ونشرها عبر الإنترنت.</p>
         </div>
         <div class="card">
-          <h3>إنتاج الفيديو والمونتاج والصوت</h3>
-          <p>إعداد مقاطع فيديو قصيرة، مونتاج بصري وصوتي، وإضافة مؤثرات حديثة مناسبة للمنصات الرقمية.</p>
+          <h3 data-i18n="s2Title">إنتاج الفيديو والمونتاج والصوت</h3>
+          <p data-i18n="s2Desc">إعداد مقاطع فيديو قصيرة، مونتاج بصري وصوتي، وإضافة مؤثرات حديثة مناسبة للمنصات الرقمية.</p>
         </div>
         <div class="card">
-          <h3>مهام تشغيلية وخدمات لوجستية</h3>
-          <p>دعم العمليات الميدانية والنقل والخدمات المرتبطة بالضيافة والمنشآت حسب طبيعة الطلب.</p>
+          <h3 data-i18n="s3Title">مهام تشغيلية وخدمات لوجستية</h3>
+          <p data-i18n="s3Desc">دعم العمليات الميدانية والنقل والخدمات المرتبطة بالضيافة والمنشآت حسب طبيعة الطلب.</p>
         </div>
+      </div>
+      <div class="panel-nav-footer">
+        <button type="button" class="btn btn-secondary" onclick="switchTab('career')" data-i18n="prevCareer">الخبرات</button>
+        <button type="button" class="btn btn-whatsapp" onclick="switchTab('contact')" data-i18n="nextContact">التواصل المباشر</button>
       </div>
     </section>
 
-    <section id="contact">
-      <h2>تواصل مباشر عبر واتساب</h2>
-      <p class="section-desc">اختر طبيعة استفسارك لإرسال رسالة منظمة ومباشرة دون تعقيد.</p>
+    <!-- الجزء 4: واتساب -->
+    <section id="contact" class="tab-panel" role="tabpanel">
+      <div class="panel-header">
+        <h2 data-i18n="contactTitle">تواصل مباشر عبر واتساب</h2>
+        <span class="panel-step-badge" data-i18n="step4">قسم 4 من 5</span>
+      </div>
+      <p class="section-desc" data-i18n="contactDesc">اختر طبيعة استفسارك لإرسال رسالة منظمة ومباشرة دون تعقيد.</p>
       <div class="grid grid-2">
         <div class="card">
-          <h3>مسار التوظيف والفرص المهنية</h3>
-          <p style="margin-bottom: 12px;">للتواصل بخصوص الشواغر الوظيفية والمهام التشغيلية.</p>
+          <h3 data-i18n="jobCardTitle">مسار التوظيف والفرص المهنية</h3>
+          <p style="margin-bottom: 12px;" data-i18n="jobCardDesc">للتواصل بخصوص الشواغر الوظيفية والمهام التشغيلية.</p>
           <a
             id="wa-job"
             href="#"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-whatsapp"
+            data-i18n="waJobBtn"
           >استفسار عن فرصة عمل</a>
         </div>
         <div class="card">
-          <h3>مسار الخدمات والمشاريع</h3>
-          <p style="margin-bottom: 12px;">لمناقشة تنفيذ خدمة رقمية أو مشروع أو مهمة خاصة.</p>
+          <h3 data-i18n="srvCardTitle">مسار الخدمات والمشاريع</h3>
+          <p style="margin-bottom: 12px;" data-i18n="srvCardDesc">لمناقشة تنفيذ خدمة رقمية أو مشروع أو مهمة خاصة.</p>
           <a
             id="wa-service"
             href="#"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-primary"
+            data-i18n="waSrvBtn"
           >طلب خدمة أو مشروع</a>
         </div>
       </div>
+      <div class="panel-nav-footer">
+        <button type="button" class="btn btn-secondary" onclick="switchTab('services')" data-i18n="prevServices">الخدمات</button>
+        <button type="button" class="btn btn-secondary" onclick="switchTab('vault')" data-i18n="nextVault">الخزينة المحمية</button>
+      </div>
     </section>
 
-    <section id="vault">
-      <h2>الوصول المحمي (PIN)</h2>
-      <p class="section-desc">هذا القسم مخصص للوصول المحمي برقم سري. تسليم السير الذاتية والوثائق الرسمية يتم أيضاً بشكل مباشر عند التواصل أو على أرض الواقع.</p>
+    <!-- الجزء 5: الخزينة -->
+    <section id="vault" class="tab-panel" role="tabpanel">
+      <div class="panel-header">
+        <h2 data-i18n="vaultTitle">الوصول المحمي (PIN)</h2>
+        <span class="panel-step-badge" data-i18n="step5">قسم 5 من 5</span>
+      </div>
+      <p class="section-desc" data-i18n="vaultDesc">هذا القسم مخصص للوصول المحمي برقم سري. تسليم السير الذاتية والوثائق الرسمية يتم أيضاً بشكل مباشر عند التواصل أو على أرض الواقع.</p>
       <div class="vault-box">
         <div class="pin-row">
           <input
@@ -597,21 +755,22 @@
             placeholder="أدخل الرمز السري"
             aria-label="أدخل الرمز السري"
           />
-          <button type="button" id="unlock-btn" class="btn btn-secondary">فتح القفل</button>
+          <button type="button" id="unlock-btn" class="btn btn-secondary" data-i18n="unlockBtn">فتح القفل</button>
         </div>
-        <div id="pin-status" class="status-msg">الحالة: مقفل</div>
+        <div id="pin-status" class="status-msg" data-i18n="statusLocked">الحالة: مقفل</div>
 
         <div id="vault-content" class="vault-content">
           <div class="grid">
             <div class="card">
-              <h3>السير الذاتية (PDF)</h3>
-              <p>ملف النقل واللوجستيك وملف الاستقبال والضيافة متاحان للمشاركة المباشرة عند الطلب أو التحقق.</p>
+              <h3 data-i18n="cvTitle">السير الذاتية (PDF)</h3>
+              <p data-i18n="cvDesc">ملف النقل واللوجستيك وملف الاستقبال والضيافة متاحان للمشاركة المباشرة عند الطلب أو التحقق.</p>
               <div class="cv-actions" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
                 <a
                   href="./CV-Transport-Logistique.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style="color: #ffffff; background-color: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); padding: 8px 14px; border-radius: 10px; text-decoration: none; display: inline-block; font-weight: 600; font-size: 0.9rem;"
+                  style="color: #ffffff; background-color: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); padding: 8px 14px; border-radius: 10px; text-decoration: none; display: inline-block; font-weight: 600; font-size: 0.9rem;"
+                  data-i18n="cvTransport"
                 >
                   سيرة النقل واللوجستيك (PDF)
                 </a>
@@ -619,7 +778,8 @@
                   href="./CV-Accueil-Touristique.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style="color: #ffffff; background-color: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); padding: 8px 14px; border-radius: 10px; text-decoration: none; display: inline-block; font-weight: 600; font-size: 0.9rem;"
+                  style="color: #ffffff; background-color: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); padding: 8px 14px; border-radius: 10px; text-decoration: none; display: inline-block; font-weight: 600; font-size: 0.9rem;"
+                  data-i18n="cvHospitality"
                 >
                   سيرة الاستقبال والضيافة (PDF)
                 </a>
@@ -627,13 +787,14 @@
             </div>
 
             <div class="card">
-              <h3>الرسائل الخاصة</h3>
-              <p>مساحة مخصصة للملاحظات والتفاصيل الخاصة خارج الواجهة العامة.</p>
+              <h3 data-i18n="msgBoxTitle">الرسائل الخاصة</h3>
+              <p data-i18n="msgBoxDesc">مساحة مخصصة للملاحظات والتفاصيل الخاصة خارج الواجهة العامة.</p>
               <div style="margin-top: 12px;">
                 <button
                   type="button"
                   onclick="togglePrivateMsgModal()"
-                  style="color: #ffffff; background-color: rgba(148, 163, 184, 0.16); border: 1px solid rgba(148, 163, 184, 0.35); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem;"
+                  style="color: #ffffff; background-color: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem;"
+                  data-i18n="openMsgModal"
                 >
                   فتح نافذة الرسائل الخاصة
                 </button>
@@ -641,30 +802,32 @@
 
               <div
                 id="private-msg-modal"
-                style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(148, 163, 184, 0.25);"
+                style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(245, 158, 11, 0.25);"
               >
-                <label for="private-msg-input" style="display: block; margin-bottom: 6px; color: #f8fafc; font-size: 0.9rem;">
+                <label for="private-msg-input" style="display: block; margin-bottom: 6px; color: #f8fafc; font-size: 0.9rem;" data-i18n="msgLabel">
                   اكتب الرسالة أو الملاحظة:
                 </label>
                 <textarea
                   id="private-msg-input"
                   rows="3"
                   placeholder="اكتب رسالتك هنا..."
-                  style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.25); background-color: #0f172a; color: #f8fafc; font-family: inherit; font-size: 0.9rem; resize: vertical;"
+                  style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(245, 158, 11, 0.25); background-color: #090d16; color: #f8fafc; font-family: inherit; font-size: 0.9rem; resize: vertical;"
                 ></textarea>
 
                 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
                   <button
                     type="button"
                     onclick="sendPrivateMessage('النقل واللوجستيك')"
-                    style="color: #082f49; background-color: #38bdf8; border: none; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.88rem;"
+                    style="color: #1c1917; background-color: #f59e0b; border: none; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.88rem;"
+                    data-i18n="sendTransport"
                   >
                     إرسال للنقل واللوجستيك
                   </button>
                   <button
                     type="button"
                     onclick="sendPrivateMessage('الاستقبال والضيافة')"
-                    style="color: #052e16; background-color: #22c55e; border: none; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.88rem;"
+                    style="color: #052e16; background-color: #10b981; border: none; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.88rem;"
+                    data-i18n="sendHospitality"
                   >
                     إرسال للاستقبال والضيافة
                   </button>
@@ -673,8 +836,8 @@
             </div>
 
             <div class="card">
-              <h3>رمز QR للقاءات المباشرة</h3>
-              <p>امسح الرمز لفتح الصفحة مباشرة على هاتف الطرف الآخر.</p>
+              <h3 data-i18n="qrTitle">رمز QR للقاءات المباشرة</h3>
+              <p data-i18n="qrDesc">امسح الرمز لفتح الصفحة مباشرة على هاتف الطرف الآخر.</p>
               <div class="qr-wrapper">
                 <img id="qr-img" alt="رمز QR لصفحة البورتفوليو" />
               </div>
@@ -682,10 +845,14 @@
           </div>
         </div>
       </div>
+      <div class="panel-nav-footer">
+        <button type="button" class="btn btn-secondary" onclick="switchTab('contact')" data-i18n="prevContact">واتساب</button>
+        <button type="button" class="btn btn-primary" onclick="switchTab('hero')" data-i18n="backHome">العودة للرئيسية</button>
+      </div>
     </section>
 
     <footer>
-      <span>© 2026 محمد عزيزي — وجدة / أنجاد</span>
+      <span data-i18n="footerText">© 2026 محمد عزيزي — وجدة / أنجاد</span>
       <svg class="flag-svg" viewBox="0 0 900 600" role="img" aria-label="علم المغرب">
         <rect width="900" height="600" fill="#c1272d" />
         <polygon
@@ -696,10 +863,18 @@
           stroke-linejoin="round"
         />
       </svg>
-      <span>• <a href="tel:00212774564907" style="color: inherit; text-decoration: none;">00212774564907</a> — جميع الحقوق محفوظة.</span>
-      <button type="button" id="aiAssistanceBadge" class="ai-badge-btn">بمساعدة شخصية بالذكاء الاصطناعي (AI)</button>
+      <span>• <a href="tel:00212774564907" style="color: inherit; text-decoration: none;">00212774564907</a></span>
+      <button type="button" id="aiAssistanceBadge" class="ai-badge-btn" data-i18n="aiBadge">بمساعدة شخصية بالذكاء الاصطناعي (AI)</button>
     </footer>
   </div>
+
+  <nav class="bottom-dock" aria-label="التنقل السفلي السريع">
+    <button type="button" class="dock-btn active" data-target="hero" data-i18n="navHome">الرئيسية</button>
+    <button type="button" class="dock-btn" data-target="career" data-i18n="navCareer">الخبرات</button>
+    <button type="button" class="dock-btn" data-target="services" data-i18n="navServices">الخدمات</button>
+    <button type="button" class="dock-btn" data-target="contact" data-i18n="navContact">واتساب</button>
+    <button type="button" class="dock-btn" data-target="vault" data-i18n="navVault">الخزينة</button>
+  </nav>
 
   <button
     type="button"
@@ -709,7 +884,7 @@
     aria-expanded="false"
     title="إرشاد سريع"
   >
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
       <rect x="2" y="13" width="4" height="6" rx="1.5" />
       <rect x="18" y="13" width="4" height="6" rx="1.5" />
@@ -730,76 +905,361 @@
           </svg>
         </div>
         <div>
-          <div class="support-agent-title">إرشاد سريع</div>
-          <div class="support-agent-sub">مساعد محلي • توجيه فوري</div>
+          <div class="support-agent-title" data-i18n="assistTitle">إرشاد سريع</div>
+          <div class="support-agent-sub" data-i18n="assistSub">مساعد محلي • توجيه فوري</div>
         </div>
       </div>
       <button type="button" id="supportCloseBtn" class="support-close-btn" aria-label="إغلاق">×</button>
     </div>
 
     <div class="assistant-prompts" role="group" aria-label="أسئلة سريعة">
-      <button type="button" class="assistant-chip" data-topic="experience">الخبرات</button>
-      <button type="button" class="assistant-chip" data-topic="services">الخدمات</button>
-      <button type="button" class="assistant-chip" data-topic="location">وجدة / أنجاد</button>
-      <button type="button" class="assistant-chip" data-topic="contact">التواصل</button>
+      <button type="button" class="assistant-chip" data-topic="experience" data-i18n="navCareer">الخبرات</button>
+      <button type="button" class="assistant-chip" data-topic="services" data-i18n="navServices">الخدمات</button>
+      <button type="button" class="assistant-chip" data-topic="location" data-i18n="chipLoc">وجدة / أنجاد</button>
+      <button type="button" class="assistant-chip" data-topic="contact" data-i18n="chipContact">التواصل</button>
     </div>
 
-    <div id="assistantText" class="assistant-reply">
-      اختر موضوعاً سريعاً لعرض ملخصه أو الانتقال مباشرة إلى واتساب.
+    <div id="assistantText" class="assistant-reply" data-i18n="assistDefault">
+      اختر موضوعاً سريعاً لعرض ملخصه أو الانتقال مباشرة إلى القسم المناسب.
     </div>
 
     <div class="assistant-actions">
-      <a id="assistantWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">واتساب</a>
-      <a id="assistantSectionLink" href="#career" class="btn btn-secondary">عرض القسم</a>
+      <a id="assistantWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-i18n="navContact">واتساب</a>
+      <button type="button" id="assistantSectionBtn" class="btn btn-secondary" data-i18n="openSection">فتح القسم</button>
     </div>
   </div>
 
   <script>
     const WHATSAPP_NUMBER = "212774564907";
-    const PORTFOLIO_URL = "https://azizimed24-star.github.io/portfolio/";
+    const CURRENT_PAGE_URL = window.location.href.split("#")[0];
 
-    const jobMsg = "مرحباً محمد، اطّلعت على ملفك التعريفي وأود الاستفسار عن فرصة عمل.";
-    const serviceMsg = "مرحباً محمد، أود مناقشة تنفيذ خدمة أو مشروع معك.";
+    const translations = {
+      ar: {
+        dir: "rtl",
+        lang: "ar",
+        pageTitle: "الملف التعريفي والخدمات | محمد عزيزي",
+        navHome: "الرئيسية",
+        navCareer: "الخبرات",
+        navServices: "الخدمات",
+        navContact: "واتساب",
+        navVault: "الخزينة",
+        badgeText: "متاح حالياً • وجدة / أنجاد",
+        heroTitle: "خبرة تشغيلية وميدانية في النقل واللوجستيك وخدمة الضيوف، إلى جانب مشاريع وخدمات رقمية عملية.",
+        heroDesc: "متاح للفرص المهنية والعمل التشغيلي المنضبط في وجدة / أنجاد، وكذلك لتنفيذ خدمات ومشاريع رقمية للعملاء بتواصل مباشر وسريع.",
+        ctaCareer: "استعراض الخبرات",
+        ctaServices: "الخدمات والمشاريع",
+        copyLink: "نسخ رابط الصفحة",
+        copiedToast: "تم نسخ رابط الصفحة بنجاح.",
+        careerTitle: "المسار المهني والخبرات",
+        step2: "قسم 2 من 5",
+        c1Title: "النقل واللوجستيك والقيادة",
+        c1Desc: "خبرة في القيادة والعمليات الميدانية، والالتزام بالمسارات والمواعيد، والعمل ضمن معايير السلامة والانضباط.",
+        c2Title: "الاستقبال وخدمة الضيوف وتأمين المنشآت",
+        c2Desc: "خبرة في استقبال الضيوف والزوار، وحماية المنشآت والمواقع، والعمل بنظام الورديات بجدية ومسؤولية.",
+        c3Title: "المهارات الرقمية وإنتاج المحتوى",
+        c3Desc: "خبرة عملية في بناء صفحات وتطبيقات ويب تفاعلية، وإنتاج الفيديوهات والمؤثرات الصوتية والعروض الرقمية.",
+        prevHome: "الرئيسية",
+        nextServices: "الخدمات",
+        servicesTitle: "الخدمات والمشاريع",
+        step3: "قسم 3 من 5",
+        s1Title: "مشاريع وصفحات ويب تفاعلية",
+        s1Desc: "تصميم وتطوير صفحات تعريفية وتطبيقات تفاعلية خفيفة (مثل مشروع 2026 Unwrapped وصفحة البورتفوليو) ونشرها عبر الإنترنت.",
+        s2Title: "إنتاج الفيديو والمونتاج والصوت",
+        s2Desc: "إعداد مقاطع فيديو قصيرة، مونتاج بصري وصوتي، وإضافة مؤثرات حديثة مناسبة للمنصات الرقمية.",
+        s3Title: "مهام تشغيلية وخدمات لوجستية",
+        s3Desc: "دعم العمليات الميدانية والنقل والخدمات المرتبطة بالضيافة والمنشآت حسب طبيعة الطلب.",
+        prevCareer: "الخبرات",
+        nextContact: "التواصل المباشر",
+        contactTitle: "تواصل مباشر عبر واتساب",
+        step4: "قسم 4 من 5",
+        contactDesc: "اختر طبيعة استفسارك لإرسال رسالة منظمة ومباشرة دون تعقيد.",
+        jobCardTitle: "مسار التوظيف والفرص المهنية",
+        jobCardDesc: "للتواصل بخصوص الشواغر الوظيفية والمهام التشغيلية.",
+        waJobBtn: "استفسار عن فرصة عمل",
+        srvCardTitle: "مسار الخدمات والمشاريع",
+        srvCardDesc: "لمناقشة تنفيذ خدمة رقمية أو مشروع أو مهمة خاصة.",
+        waSrvBtn: "طلب خدمة أو مشروع",
+        prevServices: "الخدمات",
+        nextVault: "الخزينة المحمية",
+        vaultTitle: "الوصول المحمي (PIN)",
+        step5: "قسم 5 من 5",
+        vaultDesc: "هذا القسم مخصص للوصول المحمي برقم سري. تسليم السير الذاتية والوثائق الرسمية يتم أيضاً بشكل مباشر عند التواصل أو على أرض الواقع.",
+        pinPlaceholder: "أدخل الرمز السري",
+        unlockBtn: "فتح القفل",
+        statusLocked: "الحالة: مقفل",
+        statusUnlocked: "الحالة: مفتوح",
+        statusWrong: "الحالة: مقفل — الرمز السري غير صحيح",
+        toastUnlocked: "تم فتح الخزينة بنجاح.",
+        toastWrong: "الرمز السري غير صحيح.",
+        cvTitle: "السير الذاتية (PDF)",
+        cvDesc: "ملف النقل واللوجستيك وملف الاستقبال والضيافة متاحان للمشاركة المباشرة عند الطلب أو التحقق.",
+        cvTransport: "سيرة النقل واللوجستيك (PDF)",
+        cvHospitality: "سيرة الاستقبال والضيافة (PDF)",
+        msgBoxTitle: "الرسائل الخاصة",
+        msgBoxDesc: "مساحة مخصصة للملاحظات والتفاصيل الخاصة خارج الواجهة العامة.",
+        openMsgModal: "فتح نافذة الرسائل الخاصة",
+        msgLabel: "اكتب الرسالة أو الملاحظة:",
+        msgPlaceholder: "اكتب رسالتك هنا...",
+        sendTransport: "إرسال للنقل واللوجستيك",
+        sendHospitality: "إرسال للاستقبال والضيافة",
+        qrTitle: "رمز QR للقاءات المباشرة",
+        qrDesc: "امسح الرمز لفتح الصفحة مباشرة على هاتف الطرف الآخر.",
+        prevContact: "واتساب",
+        backHome: "العودة للرئيسية",
+        footerText: "© 2026 محمد عزيزي — وجدة / أنجاد",
+        aiBadge: "بمساعدة شخصية بالذكاء الاصطناعي (AI)",
+        aiToast: "تم تنظيم وإعداد هذا الملف التعريفي بمساعدة الذكاء الاصطناعي.",
+        assistTitle: "إرشاد سريع",
+        assistSub: "مساعد محلي • توجيه فوري",
+        chipLoc: "وجدة / أنجاد",
+        chipContact: "التواصل",
+        assistDefault: "اختر موضوعاً سريعاً لعرض ملخصه أو الانتقال مباشرة إلى القسم المناسب.",
+        openSection: "فتح القسم",
+        jobMsg: "مرحباً محمد، اطّلعت على ملفك التعريفي وأود الاستفسار عن فرصة عمل.",
+        serviceMsg: "مرحباً محمد، أود مناقشة تنفيذ خدمة أو مشروع معك.",
+        topics: {
+          experience: { text: "خبرة تشغيلية وميدانية في النقل واللوجستيك والاستقبال وخدمة الضيوف وتأمين المنشآت، إضافة إلى المهارات الرقمية.", label: "فتح الخبرات" },
+          services: { text: "تنفيذ صفحات ومشاريع ويب تفاعلية، مونتاج الفيديو والصوت، ومهام تشغيلية ولوجستية حسب طبيعة الطلب.", label: "فتح الخدمات" },
+          location: { text: "متاح للفرص المهنية والعمل الميداني والتواصل المباشر في وجدة / أنجاد.", label: "فتح الرئيسية" },
+          contact: { text: "يمكنك التواصل مباشرة عبر واتساب لمسار التوظيف أو الخدمات والمشاريع.", label: "فتح واتساب" }
+        }
+      },
+      fr: {
+        dir: "ltr",
+        lang: "fr",
+        pageTitle: "Profil & Services | Mohammed Azizi",
+        navHome: "Accueil",
+        navCareer: "Expérience",
+        navServices: "Services",
+        navContact: "WhatsApp",
+        navVault: "Coffre",
+        badgeText: "Disponible • Oujda / Angad",
+        heroTitle: "Expérience terrain et opérationnelle en transport, logistique et accueil, avec des projets et services numériques.",
+        heroDesc: "Disponible pour des opportunités professionnelles à Oujda / Angad ainsi que pour des services et projets numériques via WhatsApp.",
+        ctaCareer: "Voir l'expérience",
+        ctaServices: "Services & Projets",
+        copyLink: "Copier le lien",
+        copiedToast: "Lien de la page copié.",
+        careerTitle: "Parcours & Expérience",
+        step2: "Section 2 sur 5",
+        c1Title: "Transport, Logistique & Conduite",
+        c1Desc: "Expérience en conduite et opérations terrain, respect des itinéraires et délais, avec rigueur et sécurité.",
+        c2Title: "Accueil, Hospitalité & Sécurité",
+        c2Desc: "Expérience dans l'accueil des visiteurs, la surveillance de sites et le travail posté avec sérieux.",
+        c3Title: "Compétences Numériques & Multimédia",
+        c3Desc: "Création de pages web interactives, montage vidéo et audio, et présentations numériques.",
+        prevHome: "Accueil",
+        nextServices: "Services",
+        servicesTitle: "Services & Projets",
+        step3: "Section 3 sur 5",
+        s1Title: "Pages & Applications Web Interactives",
+        s1Desc: "Conception et mise en ligne de pages de présentation et mini-applications web interactives.",
+        s2Title: "Montage Vidéo, Audio & Effets",
+        s2Desc: "Création de courtes vidéos, montage visuel et sonore adapté aux plateformes numériques.",
+        s3Title: "Opérations & Support Logistique",
+        s3Desc: "Appui opérationnel, transport et services liés à l'accueil et aux sites selon le besoin.",
+        prevCareer: "Expérience",
+        nextContact: "Contact Direct",
+        contactTitle: "Contact Direct via WhatsApp",
+        step4: "Section 4 sur 5",
+        contactDesc: "Choisissez le motif de votre message pour un échange simple et direct.",
+        jobCardTitle: "Opportunités & Emploi",
+        jobCardDesc: "Pour les postes vacants et missions opérationnelles.",
+        waJobBtn: "Demande d'emploi",
+        srvCardTitle: "Services & Projets",
+        srvCardDesc: "Pour discuter d'un service numérique, projet ou mission.",
+        waSrvBtn: "Demander un service",
+        prevServices: "Services",
+        nextVault: "Accès Protégé",
+        vaultTitle: "Accès Protégé (PIN)",
+        step5: "Section 5 sur 5",
+        vaultDesc: "Section protégée par code PIN. Les CV et documents peuvent aussi être remis directement sur demande.",
+        pinPlaceholder: "Code PIN",
+        unlockBtn: "Déverrouiller",
+        statusLocked: "État : Verrouillé",
+        statusUnlocked: "État : Déverrouillé",
+        statusWrong: "État : Verrouillé — Code PIN incorrect",
+        toastUnlocked: "Coffre déverrouillé.",
+        toastWrong: "Code PIN incorrect.",
+        cvTitle: "CV (PDF)",
+        cvDesc: "CV Transport & Logistique et CV Accueil & Tourisme disponibles sur demande.",
+        cvTransport: "CV Transport & Logistique (PDF)",
+        cvHospitality: "CV Accueil & Tourisme (PDF)",
+        msgBoxTitle: "Messages Privés",
+        msgBoxDesc: "Espace dédié aux notes ou messages privés hors interface publique.",
+        openMsgModal: "Ouvrir le message privé",
+        msgLabel: "Écrire votre message ou note :",
+        msgPlaceholder: "Écrivez ici...",
+        sendTransport: "Envoyer (Transport & Logistique)",
+        sendHospitality: "Envoyer (Accueil & Hospitalité)",
+        qrTitle: "QR Code Rencontre Directe",
+        qrDesc: "Scannez pour ouvrir la page sur un autre téléphone.",
+        prevContact: "WhatsApp",
+        backHome: "Retour à l'accueil",
+        footerText: "© 2026 Mohammed Azizi — Oujda / Angad",
+        aiBadge: "Organisé avec assistance IA",
+        aiToast: "Cette page a été organisée avec l'assistance de l'IA.",
+        assistTitle: "Guide Rapide",
+        assistSub: "Assistant local • Orientation rapide",
+        chipLoc: "Oujda / Angad",
+        chipContact: "Contact",
+        assistDefault: "Sélectionnez un sujet pour un résumé ou ouvrir la section correspondante.",
+        openSection: "Ouvrir la section",
+        jobMsg: "Bonjour Mohammed, j'ai consulté votre profil et je souhaite me renseigner sur une opportunité d'emploi.",
+        serviceMsg: "Bonjour Mohammed, je souhaite discuter d'un service ou d'un projet avec vous.",
+        topics: {
+          experience: { text: "Expérience terrain en transport, logistique, accueil et sécurité de sites, plus compétences numériques.", label: "Voir Expérience" },
+          services: { text: "Pages web interactives, montage vidéo/audio et support opérationnel selon vos besoins.", label: "Voir Services" },
+          location: { text: "Disponible à Oujda / Angad pour opportunités professionnelles et contact direct.", label: "Voir Accueil" },
+          contact: { text: "Contact direct sur WhatsApp pour l'emploi ou les services et projets.", label: "Voir WhatsApp" }
+        }
+      },
+      en: {
+        dir: "ltr",
+        lang: "en",
+        pageTitle: "Profile & Services | Mohammed Azizi",
+        navHome: "Home",
+        navCareer: "Experience",
+        navServices: "Services",
+        navContact: "WhatsApp",
+        navVault: "Vault",
+        badgeText: "Available • Oujda / Angad",
+        heroTitle: "Field and operational experience in transport, logistics, and guest services, alongside practical digital projects.",
+        heroDesc: "Available for roles and disciplined operations in Oujda / Angad, as well as digital projects and services via direct WhatsApp contact.",
+        ctaCareer: "View Experience",
+        ctaServices: "Services & Projects",
+        copyLink: "Copy Page Link",
+        copiedToast: "Page link copied.",
+        careerTitle: "Career & Experience",
+        step2: "Section 2 of 5",
+        c1Title: "Transport, Logistics & Driving",
+        c1Desc: "Hands-on driving and field operations with strict schedule discipline and safety awareness.",
+        c2Title: "Guest Reception & Site Security",
+        c2Desc: "Experience welcoming guests, protecting premises, and working shift schedules reliably.",
+        c3Title: "Digital Skills & Media Production",
+        c3Desc: "Building interactive web pages, video and audio editing, and practical digital presentations.",
+        prevHome: "Home",
+        nextServices: "Services",
+        servicesTitle: "Services & Projects",
+        step3: "Section 3 of 5",
+        s1Title: "Interactive Web Pages & Projects",
+        s1Desc: "Designing and publishing lightweight profile pages and interactive web apps.",
+        s2Title: "Video, Audio & Editing",
+        s2Desc: "Short-form video creation, visual/sound editing, and clean modern effects.",
+        s3Title: "Operations & Logistics Support",
+        s3Desc: "Field support, transport, and hospitality/site assistance tailored to request.",
+        prevCareer: "Experience",
+        nextContact: "Direct Contact",
+        contactTitle: "Direct WhatsApp Contact",
+        step4: "Section 4 of 5",
+        contactDesc: "Choose your inquiry type to send a clear, direct message.",
+        jobCardTitle: "Jobs & Career Opportunities",
+        jobCardDesc: "For open roles and operational assignments.",
+        waJobBtn: "Job Inquiry",
+        srvCardTitle: "Services & Projects",
+        srvCardDesc: "To discuss a digital service, project, or task.",
+        waSrvBtn: "Request Service",
+        prevServices: "Services",
+        nextVault: "Protected Vault",
+        vaultTitle: "Protected Access (PIN)",
+        step5: "Section 5 of 5",
+        vaultDesc: "PIN-protected section. CVs and official documents can also be shared directly upon request.",
+        pinPlaceholder: "Enter PIN",
+        unlockBtn: "Unlock",
+        statusLocked: "Status: Locked",
+        statusUnlocked: "Status: Unlocked",
+        statusWrong: "Status: Locked — Incorrect PIN",
+        toastUnlocked: "Vault unlocked.",
+        toastWrong: "Incorrect PIN.",
+        cvTitle: "CVs (PDF)",
+        cvDesc: "Transport & Logistics CV and Hospitality & Reception CV available on request.",
+        cvTransport: "Transport & Logistics CV (PDF)",
+        cvHospitality: "Hospitality & Reception CV (PDF)",
+        msgBoxTitle: "Private Notes",
+        msgBoxDesc: "Dedicated space for private notes outside the public view.",
+        openMsgModal: "Open Private Note",
+        msgLabel: "Write your message or note:",
+        msgPlaceholder: "Write here...",
+        sendTransport: "Send (Transport & Logistics)",
+        sendHospitality: "Send (Guest & Reception)",
+        qrTitle: "In-Person QR Code",
+        qrDesc: "Scan to open this page directly on another phone.",
+        prevContact: "WhatsApp",
+        backHome: "Back to Home",
+        footerText: "© 2026 Mohammed Azizi — Oujda / Angad",
+        aiBadge: "Organized with AI assistance",
+        aiToast: "This profile page was organized with AI assistance.",
+        assistTitle: "Quick Guide",
+        assistSub: "Local guide • Instant routing",
+        chipLoc: "Oujda / Angad",
+        chipContact: "Contact",
+        assistDefault: "Pick a topic for a quick summary or jump straight to the matching section.",
+        openSection: "Open Section",
+        jobMsg: "Hello Mohammed, I reviewed your profile and would like to inquire about a job opportunity.",
+        serviceMsg: "Hello Mohammed, I would like to discuss a service or project with you.",
+        topics: {
+          experience: { text: "Field experience in transport, logistics, reception, and site security, plus digital skills.", label: "Open Experience" },
+          services: { text: "Interactive web pages, video/audio editing, and operational support as needed.", label: "Open Services" },
+          location: { text: "Available in Oujda / Angad for career roles and direct contact.", label: "Open Home" },
+          contact: { text: "Direct WhatsApp contact for jobs or services and projects.", label: "Open WhatsApp" }
+        }
+      }
+    };
 
-    const waJobEl = document.getElementById("wa-job");
-    const waServiceEl = document.getElementById("wa-service");
-    if (waJobEl) {
-      waJobEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(jobMsg)}`;
+    let currentLang = "ar";
+
+    function updateWhatsAppLinks(lang) {
+      const t = translations[lang] || translations.ar;
+      const waJobEl = document.getElementById("wa-job");
+      const waServiceEl = document.getElementById("wa-service");
+      const assistantWaLink = document.getElementById("assistantWaLink");
+
+      if (waJobEl) {
+        waJobEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.jobMsg)}`;
+      }
+      if (waServiceEl) {
+        waServiceEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.serviceMsg)}`;
+      }
+      if (assistantWaLink) {
+        assistantWaLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.serviceMsg)}`;
+      }
     }
-    if (waServiceEl) {
-      waServiceEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(serviceMsg)}`;
+
+    function applyLanguage(lang) {
+      const t = translations[lang] || translations.ar;
+      currentLang = lang;
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) {
+          el.textContent = t[key];
+        }
+      });
+
+      const pinInputEl = document.getElementById("pin-input");
+      if (pinInputEl) pinInputEl.placeholder = t.pinPlaceholder;
+
+      const msgInputEl = document.getElementById("private-msg-input");
+      if (msgInputEl) msgInputEl.placeholder = t.msgPlaceholder;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+
+      updateWhatsAppLinks(lang);
     }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.getAttribute("data-lang"));
+      });
+    });
 
     const qrImg = document.getElementById("qr-img");
     if (qrImg) {
-      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(PORTFOLIO_URL)}`;
-    }
-
-    function togglePrivateMsgModal() {
-      const modal = document.getElementById("private-msg-modal");
-      if (!modal) return;
-      const isHidden = modal.style.display === "none" || modal.style.display === "";
-      modal.style.display = isHidden ? "block" : "none";
-    }
-
-    function sendPrivateMessage(category) {
-      const input = document.getElementById("private-msg-input");
-      const note = input ? input.value.trim() : "";
-      const message = note
-        ? `رسالة خاصة (${category}):\n${note}`
-        : `تواصل بخصوص (${category}).`;
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    const progressBar = document.getElementById("readingProgressBar");
-    if (progressBar) {
-      window.addEventListener("scroll", () => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-        progressBar.style.width = `${progress}%`;
-      }, { passive: true });
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(CURRENT_PAGE_URL)}`;
     }
 
     const toastEl = document.getElementById("toastNotice");
@@ -814,16 +1274,80 @@
       }, 2400);
     }
 
+    const validTabs = ["hero", "career", "services", "contact", "vault"];
+
+    function switchTab(targetId, updateHash = true) {
+      if (!validTabs.includes(targetId)) targetId = "hero";
+
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === targetId);
+      });
+
+      document.querySelectorAll(".tab-btn, .dock-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-target") === targetId);
+      });
+
+      if (updateHash) {
+        history.replaceState(null, "", `#${targetId}`);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn, .dock-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchTab(btn.getAttribute("data-target"));
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hashId = window.location.hash.replace("#", "");
+      if (validTabs.includes(hashId)) {
+        switchTab(hashId, false);
+      }
+    });
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (validTabs.includes(initialHash)) {
+      switchTab(initialHash, false);
+    }
+
+    const copyPageLinkBtn = document.getElementById("copyPageLinkBtn");
+    if (copyPageLinkBtn) {
+      copyPageLinkBtn.addEventListener("click", async () => {
+        const t = translations[currentLang] || translations.ar;
+        try {
+          await navigator.clipboard.writeText(CURRENT_PAGE_URL);
+          showToast(t.copiedToast);
+        } catch (err) {
+          showToast(t.copiedToast);
+        }
+      });
+    }
+
+    function togglePrivateMsgModal() {
+      const modal = document.getElementById("private-msg-modal");
+      if (!modal) return;
+      const isHidden = modal.style.display === "none" || modal.style.display === "";
+      modal.style.display = isHidden ? "block" : "none";
+    }
+
+    function sendPrivateMessage(category) {
+      const input = document.getElementById("private-msg-input");
+      const note = input ? input.value.trim() : "";
+      const message = note
+        ? `${category}:\n${note}`
+        : `${category}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
     const supportFab = document.getElementById("supportFab");
     const supportPanel = document.getElementById("supportPanel");
     const supportCloseBtn = document.getElementById("supportCloseBtn");
     const assistantText = document.getElementById("assistantText");
-    const assistantWaLink = document.getElementById("assistantWaLink");
-    const assistantSectionLink = document.getElementById("assistantSectionLink");
-
-    if (assistantWaLink) {
-      assistantWaLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("مرحباً محمد، أود التواصل معك بخصوص ملفك التعريفي.")}`;
-    }
+    const assistantSectionBtn = document.getElementById("assistantSectionBtn");
+    let currentAssistantTarget = "career";
 
     if (supportFab && supportPanel) {
       supportFab.addEventListener("click", () => {
@@ -839,38 +1363,26 @@
       });
     }
 
-    const topicInfo = {
-      experience: {
-        text: "خبرة تشغيلية وميدانية في النقل واللوجستيك والاستقبال وخدمة الضيوف وتأمين المنشآت، إضافة إلى المهارات الرقمية.",
-        section: "#career",
-        label: "عرض الخبرات"
-      },
-      services: {
-        text: "تنفيذ صفحات ومشاريع ويب تفاعلية، مونتاج الفيديو والصوت، ومهام تشغيلية ولوجستية حسب طبيعة الطلب.",
-        section: "#services",
-        label: "عرض الخدمات"
-      },
-      location: {
-        text: "متاح للفرص المهنية والعمل الميداني والتواصل المباشر في وجدة / أنجاد.",
-        section: "#hero",
-        label: "عرض الرئيسية"
-      },
-      contact: {
-        text: "يمكنك التواصل مباشرة عبر واتساب لمسار التوظيف أو الخدمات والمشاريع.",
-        section: "#contact",
-        label: "قسم التواصل"
-      }
-    };
+    if (assistantSectionBtn) {
+      assistantSectionBtn.addEventListener("click", () => {
+        switchTab(currentAssistantTarget);
+        if (supportPanel && supportFab) {
+          supportPanel.classList.remove("open");
+          supportFab.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
 
     document.querySelectorAll(".assistant-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         const topic = chip.getAttribute("data-topic");
-        const info = topicInfo[topic];
+        const t = translations[currentLang] || translations.ar;
+        const info = t.topics && t.topics[topic];
         if (!info || !assistantText) return;
         assistantText.textContent = info.text;
-        if (assistantSectionLink) {
-          assistantSectionLink.href = info.section;
-          assistantSectionLink.textContent = info.label;
+        currentAssistantTarget = topic;
+        if (assistantSectionBtn) {
+          assistantSectionBtn.textContent = info.label;
         }
       });
     });
@@ -878,7 +1390,8 @@
     const aiBadgeBtn = document.getElementById("aiAssistanceBadge");
     if (aiBadgeBtn) {
       aiBadgeBtn.addEventListener("click", () => {
-        showToast("تم تنظيم وإعداد هذا الملف التعريفي بمساعدة الذكاء الاصطناعي.");
+        const t = translations[currentLang] || translations.ar;
+        showToast(t.aiToast);
       });
     }
 
@@ -891,15 +1404,16 @@
 
     function handleUnlockVault() {
       if (!pinInput || !vaultContent || !pinStatus) return;
+      const t = translations[currentLang] || translations.ar;
       const enteredPin = pinInput.value.trim();
       if (enteredPin === VAULT_PIN) {
         vaultContent.classList.add("unlocked");
-        pinStatus.textContent = "الحالة: مفتوح";
-        showToast("تم فتح الخزينة بنجاح.");
+        pinStatus.textContent = t.statusUnlocked;
+        showToast(t.toastUnlocked);
       } else {
         vaultContent.classList.remove("unlocked");
-        pinStatus.textContent = "الحالة: مقفل — الرمز السري غير صحيح";
-        showToast("الرمز السري غير صحيح.");
+        pinStatus.textContent = t.statusWrong;
+        showToast(t.toastWrong);
       }
     }
 
@@ -914,6 +1428,8 @@
         }
       });
     }
+
+    applyLanguage("ar");
   </script>
 </body>
 </html>
